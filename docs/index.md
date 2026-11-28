@@ -16,9 +16,6 @@ The hunter helper for World of Warcraft: Forever.
 
 ---
 
-{: .note }
-Packbound is in beta. Spell IDs come from Classic and are checked on Forever before 0.1.0. If something doesn't work, say so on [CurseForge](https://www.curseforge.com/wow/addons/packbound) or [GitHub](https://github.com/antnsn/Packbound).
-
 ## Why Packbound exists
 
 A hunter has a few things to keep in order: a pet that is out, alive and fed, arrows or bullets in the ammo slot, and an aspect that is up. Forgetting one of them costs damage, or a walk back to town.
