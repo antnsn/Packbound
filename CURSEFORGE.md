@@ -10,11 +10,17 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 
 **Full guide with screenshots:** https://antnsn.github.io/Packbound/
 
+![Your pet's mood: happy, content, unhappy](https://antnsn.github.io/Packbound/screenshots/pet-moods.png)
+
 ## Your pet
 - **Not out**: click the card to call it.
 - **Dead**: click to revive it, also after the corpse is gone or it died in a fight.
 - **Hungry**: click to feed it a food from your bags that it eats. Says so when you have none.
 - **Its mood at a glance**: a small painted portrait of your pet's kind (wolf, cat, boar, owl, all 17 families), happy, content or unhappy. Click it to feed your pet.
+
+![The pet card](https://antnsn.github.io/Packbound/screenshots/frames/ptpoint.png)
+
+![All 17 pet families, painted for Packbound](https://antnsn.github.io/Packbound/screenshots/pet-portraits.png)
 
 ## Ammo and aspect
 - **Ammo**: a card when your arrows or bullets run low (with a bow, gun or crossbow equipped).
@@ -22,8 +28,14 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **Aspect**: a card when no aspect is up. Click to cast yours (Hawk, Monkey or Wild). Cheetah and Pack count as travelling.
 - **Trueshot Aura** as a timer when you have the talent.
 
+![The ammo card](https://antnsn.github.io/Packbound/screenshots/frames/ampoint.png)
+
+![The aspect card](https://antnsn.github.io/Packbound/screenshots/frames/aspoint.png)
+
 ## Travel
 - **Press Escape**: beside the game menu you get Aspect of the Cheetah, Aspect of the Pack, the nearest ammo vendor (click for a waypoint) and your Hearthstone.
+
+![The travel panel beside the game menu](https://antnsn.github.io/Packbound/screenshots/travel.png)
 
 ## Also in it
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
@@ -34,6 +46,8 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **Your layout**: every frame can be moved, snapped to a grid and scaled (`/pack unlock`).
 - **Three skins**: the hunter look, Blizzard and Flat.
 - Loads on hunters only.
+
+![The Pet & ammo page in the options](https://antnsn.github.io/Packbound/screenshots/options-pet-ammo.png)
 
 ## Commands
 - `/pack`: open the options

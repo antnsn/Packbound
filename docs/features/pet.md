@@ -29,7 +29,11 @@ The card shows one of these:
 
 ### Your pet's mood
 
+![Your pet's mood: happy, content, unhappy]({{ '/screenshots/pet-moods.png' | relative_url }})
+
 While your pet is out, a small portrait shows how it feels: **happy**, **content** or **unhappy**, with a green, yellow or red background and a medallion on its collar. Every Classic pet family has its own painting: bat, bear, boar, carrion bird, cat, crab, crocolisk, gorilla, hyena, owl, raptor, scorpid, spider, tallstrider, turtle, wind serpent and wolf. When your pet is hungry, the feed card wears the same portrait.
+
+![All 17 pet families]({{ '/screenshots/pet-portraits.png' | relative_url }})
 
 - Hover it to see the mood and what a click feeds it.
 - Click it, out of combat, to feed your pet the first food in your bags that it eats (once you know Feed Pet).
