@@ -59,8 +59,8 @@ function ns.PetReport()
 	local happy = ns.PetHappiness()
 	local food = ns.PetFood()
 	local foodName = food and (Safe(C_Item.GetItemNameByID, food) or ("item " .. food)) or "none it eats"
-	ns.Print(("pet out: %s, happiness: %s, Feed Pet known: %s, food: %s, card: %s"):format(
-		Safe(UnitExists, "pet") and "yes" or "no", happy and (words[happy] or tostring(happy)) or "unknown",
+	ns.Print(("pet out: %s, family: %s, happiness: %s, Feed Pet known: %s, food: %s, card: %s"):format(
+		Safe(UnitExists, "pet") and "yes" or "no", ns.PetFamily and ns.PetFamily() or "unknown", happy and (words[happy] or tostring(happy)) or "unknown",
 		Known(D.feedPet) and "yes" or "no", foodName, ns.PetNeed() or "nothing needed"))
 end
 
@@ -101,6 +101,9 @@ function M:Update()
 		local status = t[2]
 		if need == "feed" and ns.PetHappiness() == 2 then status = "Content: click to feed" end
 		card:SetTitle(t[1]); card:SetStatus(status, need ~= "feed"); card:SetExplain(ns.Help[t[3]])
+		-- hungry: the painting for its family and mood (PetMood.lua); calling or reviving: the paw
+		local hungry = (need == "feed" or need == "nofood") and ns.PetMoodIcon
+		card:SetIcon(hungry and ns.PetMoodIcon(ns.PetHappiness()) or 132161)
 		card:Show(); card:Glow(true)
 	else
 		card:Glow(false); card:Hide()
