@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - **Your pet's mood**: a painted portrait of your pet's family (all 17, painted for Packbound), happy, content or unhappy, while it's out. Click it to feed your pet; the feed card wears it too. On the Pet & ammo page, with its size. `/pack pet` also names the family.
 
