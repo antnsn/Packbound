@@ -10,8 +10,6 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 
 **Full guide with screenshots:** https://antnsn.github.io/Packbound/
 
-**Beta:** Packbound is new. Spell IDs come from Classic and are checked on Forever before 0.1.0; tell us what doesn't work.
-
 ## Your pet
 - **Not out**: click the card to call it.
 - **Dead**: click to revive it, also after the corpse is gone or it died in a fight.
@@ -58,6 +56,10 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.1.0
+
+- **Camp Benefits** (Forever's campfire buff, new **Camp** page): a warning before it runs out, and a chat line naming the camp features you ticked that the campfire lacks (Camp Chair, First Aid Kit, Mana Well, ...). From LibBound, the same in every Bound addon.
+
 ### 0.1.0 beta 7
 
 - **Carrot on a Stick** (Extras page, off by default): put it on when you mount, in the trinket slot you pick, and your own trinket back when you get off. Not in instances; in combat it waits until the fight is over. From LibBound, the same as in Lightbound.
