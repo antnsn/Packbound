@@ -14,6 +14,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **Not out**: click the card to call it.
 - **Dead**: click to revive it, also after the corpse is gone or it died in a fight.
 - **Hungry**: click to feed it a food from your bags that it eats. Says so when you have none.
+- **Its mood at a glance**: a small painted portrait of your pet's kind (wolf, cat, boar, owl, all 17 families), happy, content or unhappy. Click it to feed your pet.
 
 ## Ammo and aspect
 - **Ammo**: a card when your arrows or bullets run low (with a bow, gun or crossbow equipped).
@@ -44,7 +45,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - `/pack minimap`: show or hide the minimap button
 - `/pack explain`: turn the plain-word explanations in tooltips on or off
 - `/pack ammo`: set a waypoint to the nearest ammo vendor
-- `/pack pet`: say what Packbound sees about your pet (happiness, food)
+- `/pack pet`: say what Packbound sees about your pet (family, happiness, food)
 
 ## Ideas and contributions
 - **Missing something?** New features are added on request: leave a comment here.

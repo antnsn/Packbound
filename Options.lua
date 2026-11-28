@@ -9,7 +9,11 @@ local function PetPage(UI)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "pet", "Watch my pet",
 		"Call it when it isn't out, revive it when it died, feed it when it's hungry. Click the card.")) + 6)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "petContent", "Feed it when it's only content too",
-		"A happy pet does the most damage.")) + 10)
+		"A happy pet does the most damage.")) + 6)
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "petMood", "Show my pet's mood",
+		"A wolf: happy, content or unhappy, while your pet is out. Click it to feed your pet. Unlock frames to move it.",
+		function() ns.Refresh() end)) + 6)
+	p:Add(select(2, UI.Slider(p, p.y, "Mood icon size", "pmSize", 20, 64, 2, " px")) + 10)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "ammo", "Warn when ammo runs low")) + 6)
 	p:Add(select(2, UI.Slider(p, p.y, "Ammo: warn at", "ammoLow", 0, 1000, 50, " left")) + 8)
 end

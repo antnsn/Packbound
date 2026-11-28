@@ -15,6 +15,7 @@ Core.lua
 Skin.lua
 Help.lua
 Pet.lua
+PetMood.lua
 VendorData.lua
 Vendor.lua
 Ammo.lua

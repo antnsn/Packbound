@@ -27,6 +27,14 @@ The card shows one of these:
 - It shows nothing until you have learned Call Pet.
 - The hungry card needs Feed Pet. Without it, Packbound doesn't nag about hunger.
 
+### Your pet's mood
+
+While your pet is out, a small portrait shows how it feels: **happy**, **content** or **unhappy**, with a green, yellow or red background and a medallion on its collar. Every Classic pet family has its own painting: bat, bear, boar, carrion bird, cat, crab, crocolisk, gorilla, hyena, owl, raptor, scorpid, spider, tallstrider, turtle, wind serpent and wolf. When your pet is hungry, the feed card wears the same portrait.
+
+- Hover it to see the mood and what a click feeds it.
+- Click it, out of combat, to feed your pet the first food in your bags that it eats (once you know Feed Pet).
+- Move it with `/pack move`, for example next to your pet frame.
+
 ## How to use it
 
 1. Leave **Watch my pet** on (it is on by default).
@@ -44,6 +52,8 @@ In `/pack`, page **Pet & ammo**:
 | --- | --- | --- |
 | Watch my pet | On | The pet card: call it, revive it, feed it. |
 | Feed it when it's only content too | Off | Also shows the hungry card when your pet is content, not only when it is unhappy. A happy pet does the most damage. |
+| Show my pet's mood | On | The mood portrait. |
+| Mood icon size | 32 px | 20 to 64 px. |
 
 ## Good to know
 
