@@ -154,7 +154,7 @@ local function Click(_, mouse)
 	if mouse == "RightButton" then
 		if IsShiftKeyDown() then
 			ns.db.teacherIgnore[current.ability] = true
-			ns.Print(("%s no longer shows the teacher card (Pet & ammo page to undo)."):format(current.ability))
+			ns.Print(("%s no longer shows the teacher card (Pet skills page to undo)."):format(current.ability))
 		else
 			snoozed[current.npc] = GetTime() + SNOOZE
 		end

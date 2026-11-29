@@ -34,7 +34,7 @@ If OneForAll is on with its own pet alert, Packbound's card stays off, so you do
 
 ## The Pets window
 
-`/pack pets`, or **Open the Pets window** on the Pet & ammo page.
+`/pack pets`, or **Open the Pets window** on the Pet skills page.
 
 - **Abilities**: every pet ability with the rank you know. Click one for its ranks (pet level, training points, what it does) and the beasts that teach each rank. **Only what my pets can learn** narrows the list to your pets' families.
 - **Families**: all 19 families (the 17 from Classic plus Core Hound and Fox). Click one for its diet, role, health, armor and damage, what it learns in the wild and from a trainer, and where to tame one.
@@ -44,7 +44,7 @@ Click any beast for a waypoint. Dungeon mobs have no spot on the map: Packbound 
 
 ## Settings
 
-In `/pack`, page **Pet & ammo**, section **Pet skills**:
+In `/pack`, page **Pet skills**:
 
 | Setting | What it does |
 | --- | --- |
