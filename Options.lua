@@ -15,6 +15,10 @@ local function PetPage(UI)
 		function() ns.Refresh() end)) + 6)
 	p:Add(select(2, UI.Slider(p, p.y, "Mood icon size", "pmSize", 20, 64, 2, " px")) + 10)
 	p:Add(UI.Section(p, p.y, "Pet skills") + 2)
+	local open = UI.Button(p, "Open the Pets window", 200, 24)
+	open:SetPoint("TOPLEFT", 0, p.y)
+	open:SetScript("OnClick", function() ns.OpenPets() end)
+	p:Add(32)
 	if ns.OneForAllAlerts and ns.OneForAllAlerts() then
 		p:Add(UI.Note(p, p.y, "OneForAll already shows pet teachers, so Packbound's card stays off. Turn OneForAll's alert off to use this one.") + 6)
 	end

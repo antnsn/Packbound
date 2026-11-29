@@ -24,4 +24,5 @@ Vendor.lua
 Ammo.lua
 Aspect.lua
 Travel.lua
+PetWindow.lua
 Options.lua

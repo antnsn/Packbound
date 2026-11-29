@@ -89,7 +89,7 @@ function ns.TeacherFor(unit)
 	if level and mine and level > mine then return nil end
 	local fams = ns.MyFamilies()
 	if not next(fams) then return nil end
-	local active = ns.PetFamily and ns.PetFamily()
+	local active = ns.DataFamily(ns.PetFamily and ns.PetFamily())
 	local best
 	for _, e in ipairs(entries) do
 		local name, rank = e.ability.name, e.rank

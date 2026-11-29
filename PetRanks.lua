@@ -187,6 +187,7 @@ end
 
 local ALIAS = { Owl = "Bird of Prey" } -- the client still says Owl
 local function Family(f) return f and (ALIAS[f] or f) end
+ns.DataFamily = Family -- the client's family name -> the data's
 
 function ns.MyFamilies()
 	local fams = {}
