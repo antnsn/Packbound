@@ -16,6 +16,8 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **Not out**: click the card to call it.
 - **Dead**: click to revive it, also after the corpse is gone or it died in a fight.
 - **Hungry**: click to feed it a food from your bags that it eats. Says so when you have none.
+- **Pet skills**: knows which ranks of Bite, Claw, Dash and the rest you have learned, and shows a card when a beast in sight teaches a rank you don't have yet and your pet can learn it. Click it to target the beast, shift-click for a waypoint.
+- **Pets window** (`/pack pets`): every pet ability with its ranks and the beasts that teach them, all 19 families (diet, stats, where to tame), and notable rare tames, with a waypoint on every beast.
 - **Its mood at a glance**: a small painted portrait of your pet's kind (wolf, cat, boar, owl, all 17 families), happy, content or unhappy. Click it to feed your pet.
 
 ![The pet card](https://antnsn.github.io/Packbound/screenshots/frames/ptpoint.png)
@@ -59,7 +61,12 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - `/pack minimap`: show or hide the minimap button
 - `/pack explain`: turn the plain-word explanations in tooltips on or off
 - `/pack ammo`: set a waypoint to the nearest ammo vendor
+- `/pack pets`: open the Pets window (abilities, families, tames)
 - `/pack pet`: say what Packbound sees about your pet (family, happiness, food)
+
+## Credits
+- Pet abilities, teachers and tames: OneForAll by Smoergi (GPL-3.0), from wow-petopia.com/forever and QuestieDB.
+- Ammo vendors: QuestieDB (Questie, GPLv3).
 
 ## Ideas and contributions
 - **Missing something?** New features are added on request: leave a comment here.

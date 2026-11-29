@@ -24,6 +24,8 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 	commands = {
 		ammo = { fn = function() if ns.WaypointToAmmo then ns.WaypointToAmmo() end end,
 			help = "set a waypoint to the nearest ammo vendor" },
+		pets = { fn = function(arg) if ns.OpenPets then ns.OpenPets(arg) end end,
+			help = "open the Pets window: abilities, families, tames (/pack pets tames)" },
 		pet = { fn = function() if ns.PetReport then ns.PetReport() end end,
 			help = "say what Packbound sees about your pet (happiness, food)" },
 	},
@@ -34,6 +36,11 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 		ptPoint = { "CENTER", "UIParent", "CENTER", -250, 200 },
 		petMood = true, pmSize = 32, -- the wolf mood icon (PetMood.lua)
 		pmPoint = { "CENTER", "UIParent", "CENTER", -400, 200 },
+		petRanks = {}, petRanksImported = {}, petStable = {}, -- character -> known pet ability ranks, OneForAll read, stabled pets (PetRanks.lua)
+		teacher = true, teacherSound = false, teacherChat = false, teacherLower = false, -- the teacher card (PetTeacher.lua)
+		teacherIgnore = { Cower = true }, -- abilities that never show it
+		petsMine = true, -- the Pets window: only abilities my pets can learn
+		trPoint = { "CENTER", "UIParent", "CENTER", 0, 200 },
 		ammo = true, ammoLow = 200, vendors = {}, -- NPC id -> an ammo vendor met in play (Vendor.lua)
 		amPoint = { "CENTER", "UIParent", "CENTER", 250, 200 },
 		aspect = true, aspectChoice = "Hawk",

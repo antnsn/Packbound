@@ -31,6 +31,13 @@ function ns.PetFamily()
 	return f
 end
 
+-- the PetMoodIcon family key of a data family ("Bird of Prey" is the client's Owl), or nil when
+-- Marius hasn't painted it (Core Hound, Fox)
+function ns.PetPainted(family)
+	local f = family == "Bird of Prey" and "Owl" or family
+	return PAINTED[f or ""] and f or nil
+end
+
 -- the painting for the pet's family and mood (1..3): its own, else the wolf
 function ns.PetMoodIcon(happy, family)
 	local prefix = PAINTED[family or ns.PetFamily() or ""] or DEFAULT

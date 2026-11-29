@@ -3,6 +3,7 @@
 -- and from every merchant you open that sells ammo (learned, account-wide in PackboundDB.vendors:
 -- a learned vendor wins over the list's entry for the same NPC, also when it sells no ammo).
 -- ns.NearestAmmoVendor() -> { name, zone, map, x, y (0..1), yards } or nil, reason
+-- ns.Waypoint(map, x, y, title) a map waypoint (+ TomTom) at x, y in percent; true when one was set
 -- ns.WaypointToAmmo()    sets a map waypoint (and a TomTom one, if TomTom is loaded) and says where
 -- ns.VendorsChanged()    forget the worked-out vendor positions (the list changed)
 -- ns.AmmoTravelRow()     the travel panel's row: the nearest vendor, a click sets the waypoint
@@ -100,6 +101,26 @@ function ns.NearestAmmoVendor()
 		yards = math.floor(math.sqrt(bestD) + 0.5) }
 end
 
+-- a map waypoint (and a TomTom one, if TomTom is loaded) at x, y in percent; true when one was set.
+-- No map (a dungeon mob): nothing, false.
+function ns.Waypoint(map, x, y, title)
+	if not (map and x and y) then return false end
+	local set = false
+	if Safe(C_Map.CanSetUserWaypointOnMap, map) then
+		local point = Safe(UiMapPoint.CreateFromCoordinates, map, x / 100, y / 100)
+		if point and pcall(C_Map.SetUserWaypoint, point) then
+			set = true
+			pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
+		end
+	end
+	local tomtom = rawget(_G, "TomTom")
+	if type(tomtom) == "table" and type(tomtom.AddWaypoint) == "function" then
+		local ok, uid = pcall(tomtom.AddWaypoint, tomtom, map, x / 100, y / 100, { title = title, from = "Packbound" })
+		set = set or (ok and uid ~= nil)
+	end
+	return set
+end
+
 function ns.WaypointToAmmo()
 	local v, why = ns.NearestAmmoVendor()
 	if not v then
@@ -108,20 +129,7 @@ function ns.WaypointToAmmo()
 			or "no ammo vendor found.")
 		return
 	end
-	-- say "waypoint set" only for a waypoint that really was (the map's own, or TomTom's)
-	local set = false
-	if Safe(C_Map.CanSetUserWaypointOnMap, v.map) then
-		local point = Safe(UiMapPoint.CreateFromCoordinates, v.map, v.x, v.y)
-		if point and pcall(C_Map.SetUserWaypoint, point) then
-			set = true
-			pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
-		end
-	end
-	local tomtom = rawget(_G, "TomTom")
-	if type(tomtom) == "table" and type(tomtom.AddWaypoint) == "function" then
-		local ok, uid = pcall(tomtom.AddWaypoint, tomtom, v.map, v.x, v.y, { title = v.name, from = "Packbound" })
-		set = set or (ok and uid ~= nil)
-	end
+	local set = ns.Waypoint(v.map, v.x * 100, v.y * 100, v.name)
 	ns.Print(("nearest ammo vendor: %s, %s (%.1f, %.1f), %d yards. %s"):format(
 		v.name, v.zone, v.x * 100, v.y * 100, v.yards,
 		set and "Waypoint set." or "No waypoint here: look for it on the map."))

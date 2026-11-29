@@ -10,6 +10,7 @@ description: Every part of Packbound, one page each.
 Packbound does a few small hunter jobs for you. Each page below covers one of them: what it does, how to use it, the settings in the `/pack` window, and the things that surprise people. New to the addon? Start with [your pet](pet.html) and [ammo](ammo.html).
 
 - [Your pet](pet.html): a card to call your pet, revive it or feed it.
+- [Pet skills](pet-skills.html): the pet ability ranks you know, a card when a beast nearby teaches a new one, and the Pets window.
 - [Ammo and the nearest ammo vendor](ammo.html): a card when arrows or bullets run low, with a waypoint to the closest vendor.
 - [Aspects and Trueshot Aura](aspects.html): a card when no aspect is up, and a timer for Trueshot Aura.
 - [Travel panel](travel-panel.html): Aspect of the Cheetah, Aspect of the Pack, the nearest ammo vendor and your Hearthstone beside the Escape menu.
