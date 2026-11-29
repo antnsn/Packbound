@@ -76,6 +76,7 @@ local function PetHas(ability)
 end
 
 local snoozed, lastTamed = {}, nil
+local taming -- { npc, at } while Tame Beast channels: it counts once a pet comes out
 
 function ns.TeacherFor(unit)
 	if not ns.db.teacher or ns.OneForAllAlerts() or ns.InCombat() then return nil end
@@ -186,8 +187,14 @@ function M:Init()
 	ns.ApplyPoint(card, "trPoint")
 	card:SetScript("OnMouseUp", function(_, mouse) if not ns.unlocked then Click(card, mouse) end end)
 	if not InCombatLockdown() then
-		button = CreateFrame("Button", "PackboundTeacherTarget", card, "SecureActionButtonTemplate")
+		-- its own frame on UIParent (a secure child would make the card itself protected, and the card
+		-- has to hide when a fight starts); the state driver hides it in combat
+		button = CreateFrame("Button", "PackboundTeacherTarget", UIParent, "SecureActionButtonTemplate, SecureHandlerStateTemplate")
 		button:SetAllPoints(card)
+		button:SetFrameStrata(card:GetFrameStrata())
+		button:SetFrameLevel(card:GetFrameLevel() + 5)
+		button:SetAttribute("_onstate-packcombat", [[ if newstate == 1 or newstate == "1" then self:Hide() end ]])
+		RegisterStateDriver(button, "packcombat", "[combat] 1; 0")
 		button:RegisterForClicks("AnyUp")
 		button:SetAttribute("type1", "macro")
 		button:SetAttribute("shift-type1", "") -- shift-click: the waypoint (OnClick), no targeting
@@ -199,13 +206,18 @@ function M:Init()
 	local f = CreateFrame("Frame")
 	for _, e in ipairs({ "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT", "NAME_PLATE_UNIT_ADDED",
 		"PLAYER_REGEN_DISABLED", "PLAYER_ENTERING_WORLD" }) do pcall(f.RegisterEvent, f, e) end
-	pcall(f.RegisterUnitEvent, f, "UNIT_SPELLCAST_START", "player")
+	pcall(f.RegisterUnitEvent, f, "UNIT_SPELLCAST_CHANNEL_START", "player")
+	pcall(f.RegisterUnitEvent, f, "UNIT_PET", "player")
 	f:SetScript("OnEvent", function(_, event, a1, _, a3)
 		if event == "PLAYER_TARGET_CHANGED" then Look("target")
 		elseif event == "UPDATE_MOUSEOVER_UNIT" then Look("mouseover")
 		elseif event == "NAME_PLATE_UNIT_ADDED" then if type(a1) == "string" then Look(a1) end
-		elseif event == "UNIT_SPELLCAST_START" then
-			if a3 == TAME_BEAST then lastTamed = NpcFromGUID(Safe(UnitGUID, "target")) end
+		elseif event == "UNIT_SPELLCAST_CHANNEL_START" then
+			if a3 == TAME_BEAST then taming = { npc = NpcFromGUID(Safe(UnitGUID, "target")), at = GetTime() } end
+		elseif event == "UNIT_PET" then
+			-- Tame Beast channels for 20 seconds; a pet that comes out soon after is the tamed beast
+			if taming and GetTime() - taming.at < 30 and Safe(UnitExists, "pet") then lastTamed = taming.npc end
+			taming = nil
 		end
 		M:Update()
 	end)

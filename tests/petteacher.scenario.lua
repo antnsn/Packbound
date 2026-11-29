@@ -1,4 +1,4 @@
---@moods: new known rod low instance high secret ignore family oneforall rclick combat
+--@moods: new known rod low instance high secret ignore family oneforall rclick combat fight tamed tamefail
 -- the teacher card (PetTeacher.lua): a beast in sight that teaches your pet something new
 local T = dofile(wb.dir .. "/tests/_hunter.lua")
 local m = wb.mood
@@ -49,6 +49,27 @@ elseif m == "rclick" then
 	wb.check(not wb.shown("PackboundTeacherFrame"), "right-click hides it")
 	wb.fire("PLAYER_TARGET_CHANGED")
 	wb.check(not wb.shown("PackboundTeacherFrame"), "the same beast again: still quiet")
+elseif m == "fight" then
+	wb.check(shown, "shows first")
+	wb.check(wb.frame("PackboundTeacherTarget"):GetParent() ~= card, "the secure target button is not the card's child (the card hides in combat)")
+	wb.combat(true)
+	wb.advance(1)
+	wb.check(not wb.shown("PackboundTeacherFrame"), "a fight starts: the card goes")
+elseif m == "tamed" or m == "tamefail" then
+	wb.check(shown, "shows first")
+	wb.fire("UNIT_SPELLCAST_CHANNEL_START", "player", "Cast-1", 1515)
+	if m == "tamed" then
+		s.pet = { name = "Ragged Scavenger", family = "Wolf", happiness = 3 }
+		wb.fire("UNIT_PET", "player")
+	else
+		wb.fire("UNIT_SPELLCAST_CHANNEL_STOP", "player", "Cast-1", 1515)
+	end
+	wb.fire("PLAYER_TARGET_CHANGED")
+	if m == "tamed" then
+		wb.expect("the kind just tamed stays quiet", ns.TeacherFor("target"), nil)
+	else
+		wb.check(ns.TeacherFor("target"), "an interrupted tame: it still teaches")
+	end
 elseif m == "oneforall" then
 	wb.check(not shown, "OneForAll's own alert is on: Packbound stays quiet")
 	wb.check(ns.OneForAllAlerts(), "and knows why")
