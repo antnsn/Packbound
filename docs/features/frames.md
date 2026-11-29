@@ -31,7 +31,7 @@ Minimap addons such as EllesmereUI, SexyMap, ElvUI, MinimapButtonBag and broker 
 
 ## How to use it
 
-1. Type `/pack unlock`, Shift-click the minimap button, or click **Unlock frames** at the bottom of the `/pack` window.
+1. Type `/pack unlock`, Shift-click the minimap button, or click **Unlock frames** at the bottom of the `/pack` window. The window steps aside while you drag and comes back when you lock.
 2. Drag cards into place. Scroll on a card to resize it.
 3. Click **Lock** on the bar at the top, or type `/pack lock`.
 4. Made a mess? `/pack reset` (or **Reset positions** in `/pack`) puts everything back.
