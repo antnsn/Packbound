@@ -78,6 +78,10 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.3.1 beta 1
+
+- **Unlock frames** in the options window steps the window aside so you can drag the frames; locking them brings it back. From LibBound.
+
 ### 0.3.0
 
 - **Pet skills**: Packbound knows which pet ability ranks you have learned (read from the game, per character; right-click a rank in the Pets window to fix one by hand).

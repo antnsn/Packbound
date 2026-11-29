@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 beta 1
 
 - **Unlock frames** in the options window steps the window aside so you can drag the frames; locking them brings it back. From LibBound.
 
