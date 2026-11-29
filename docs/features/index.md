@@ -14,6 +14,7 @@ Packbound does a few small hunter jobs for you. Each page below covers one of th
 - [Ammo and the nearest ammo vendor](ammo.html): a card when arrows or bullets run low, with a waypoint to the closest vendor.
 - [Aspects and Trueshot Aura](aspects.html): a card when no aspect is up, and a timer for Trueshot Aura.
 - [Travel panel](travel-panel.html): Aspect of the Cheetah, Aspect of the Pack, the nearest ammo vendor and your Hearthstone beside the Escape menu.
+- [Mongoose Bite and Counterattack](mongoose-counterattack.html): their icons while you can press them, in combat too.
 - [Buff key](buff-key.html): one key that casts what the top card asks for.
 - [Well-Rested and Well Fed](well-rested-and-well-fed.html): a warning before they run out.
 - [Explanations in tooltips](explanations.html): what a card or button is for, when you hover over it.
