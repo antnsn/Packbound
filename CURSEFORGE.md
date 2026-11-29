@@ -40,6 +40,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 ![The travel panel beside the game menu](https://antnsn.github.io/Packbound/screenshots/travel.png)
 
 ## Also in it
+- **Mongoose Bite and Counterattack**: their icons show while you can press them, in combat too (Procs page, sound optional).
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.

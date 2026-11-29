@@ -5,6 +5,9 @@ local Bound = LibStub("LibBound-1.0")
 
 -- Classic IDs; Forever follows Classic content. Checked in game before each release.
 ns.DATA = {
+	-- usable for a few seconds: Mongoose Bite after the target dodges, Counterattack (talent) after you parry
+	mongoose = { 1495, 14269, 14270, 14271 },
+	counterattack = { 19306, 20909, 20910 },
 	callPet = 883, revivePet = 982, feedPet = 6991,
 	aspects = {
 		Hawk = 13165, Monkey = 13163, Wild = 20043, Beast = 13161, Cheetah = 5118, Pack = 13159,

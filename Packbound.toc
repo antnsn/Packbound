@@ -25,4 +25,5 @@ Ammo.lua
 Aspect.lua
 Travel.lua
 PetWindow.lua
+Procs.lua
 Options.lua
