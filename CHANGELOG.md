@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Pet skills**: Packbound knows which pet ability ranks you have learned (read from the game, per character; right-click a rank in the Pets window to fix one by hand).
-- **Teacher card**: when a beast in sight knows a rank you don't, and one of your pets can learn it, a card says so. Click to target it, shift-click for a waypoint, right-click for not now. Settings on the Pet & ammo page.
+- **Teacher card**: when a beast in sight knows a rank you don't, and one of your pets can learn it, a card says so. Click to target it, shift-click for a waypoint, right-click for not now. Settings on the new Pet skills page.
 - **Pets window** (`/pack pets`): every pet ability with its ranks and the beasts that teach them, all 19 families with diet, stats and where to tame them, and notable rare tames. Click a beast for a waypoint. The facts come from OneForAll (wow-petopia.com/forever, QuestieDB).
 
 ## 0.2.0
