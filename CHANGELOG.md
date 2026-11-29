@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - **Pet skills**: Packbound knows which pet ability ranks you have learned (read from the game, per character; right-click a rank in the Pets window to fix one by hand).
 - **Teacher card**: when a beast in sight knows a rank you don't, and one of your pets can learn it, a card says so. Click to target it, shift-click for a waypoint, right-click for not now. Settings on the new Pet skills page.
