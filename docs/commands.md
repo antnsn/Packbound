@@ -16,6 +16,7 @@ Everything in Packbound can be set in the options window (`/pack`). These chat c
 | --- | --- |
 | `/pack` | Opens or closes the options window. `/pack options` and `/pack config` do the same. |
 | `/pack help` | Lists every command in chat. |
+| `/pack pets` | Opens or closes the Pets window. `/pack pets families` and `/pack pets tames` open it on that tab. See [Pet skills](features/pet-skills.html). |
 
 ## Ammo
 
