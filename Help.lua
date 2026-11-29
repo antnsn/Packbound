@@ -13,5 +13,6 @@ ns.Help = {
 	trueshot = "Trueshot Aura gives you and your group more attack power. Keep it up.",
 	cheetah = "Aspect of the Cheetah makes you run faster, but you are dazed when something hits you. For travel only.",
 	pack = "Aspect of the Pack makes your whole group run faster, with the same daze. For travel only.",
+	teacher = "Your pet learns a new rank of an ability from you, and you learn it by taming a wild beast that knows it and letting it use the ability a few times. This beast knows one you don't have yet. Click: target it. Shift-click: waypoint to where it lives. Right-click: not now. Shift-right-click: never for this ability.",
 	hearthstone = "Your Hearthstone takes you back to the inn you set it to. Talk to an innkeeper to change it.",
 }

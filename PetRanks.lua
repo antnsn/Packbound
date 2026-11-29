@@ -14,7 +14,7 @@
 -- ns.KnownRank(ability) -> highest known rank (0 none)   ns.HasRank(ability, rank) -> bool
 -- ns.ToggleRank(ability, rank)   ns.AbilityEnglish(clientName) -> English name or nil
 -- ns.MyFamilies() -> { [family] = "Fang" or "Hoot, stabled" }   ns.CanLearn(ability, fams) -> { "Wolf (Fang)", ... }
--- ns.OnRanksChanged(fn): fn() after any change
+-- ns.OnRanksChanged(fn): fn() after any change   ns.AbilityIcon(ability) -> texture path
 local _, ns = ...
 if ns.disabled then return end
 
@@ -214,6 +214,14 @@ function ns.CanLearn(ability, fams)
 		end
 	end
 	return out
+end
+
+-- an ability's icon (texture path)
+function ns.AbilityIcon(ability)
+	for _, a in ipairs(ns.PET_ABILITIES) do
+		if a.name == ability and a.icon then return "Interface\\Icons\\" .. a.icon end
+	end
+	return "Interface\\Icons\\INV_Misc_QuestionMark"
 end
 
 local M = {}

@@ -19,6 +19,7 @@ PetMood.lua
 VendorData.lua
 PetData.lua
 PetRanks.lua
+PetTeacher.lua
 Vendor.lua
 Ammo.lua
 Aspect.lua

@@ -14,6 +14,30 @@ local function PetPage(UI)
 		"A wolf: happy, content or unhappy, while your pet is out. Click it to feed your pet. Unlock frames to move it.",
 		function() ns.Refresh() end)) + 6)
 	p:Add(select(2, UI.Slider(p, p.y, "Mood icon size", "pmSize", 20, 64, 2, " px")) + 10)
+	p:Add(UI.Section(p, p.y, "Pet skills") + 2)
+	if ns.OneForAllAlerts and ns.OneForAllAlerts() then
+		p:Add(UI.Note(p, p.y, "OneForAll already shows pet teachers, so Packbound's card stays off. Turn OneForAll's alert off to use this one.") + 6)
+	end
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "teacher", "Show beasts that teach my pet something new",
+		"Your target, the beast under your mouse or one nearby, when it knows a rank you haven't learned and one of your pets can learn it.",
+		function() ns.Refresh() end)) + 6)
+	local third = math.floor(W / 3)
+	UI.DBToggle(p, 0, p.y, third, "teacherSound", "Sound")
+	UI.DBToggle(p, third, p.y, third, "teacherChat", "Line in chat")
+	UI.DBToggle(p, third * 2, p.y, third, "teacherLower", "Lower ranks too", "Also a rank below the highest you know, if you never learned it.")
+	p:Add(32)
+	p:Add(UI.Note(p, p.y, "Never show the card for:") + 2)
+	local names = {}
+	for _, a in ipairs(ns.PET_ABILITIES) do if a.source ~= "trainer" then names[#names + 1] = a.name end end
+	table.sort(names)
+	local col = math.floor(W / 4)
+	for i, name in ipairs(names) do
+		local x = ((i - 1) % 4) * col
+		UI.Toggle(p, x, p.y, col, name, nil, function() return ns.db.teacherIgnore[name] end,
+			function(v) ns.db.teacherIgnore[name] = v or nil end)
+		if i % 4 == 0 or i == #names then p:Add(28) end
+	end
+	p:Add(8)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "ammo", "Warn when ammo runs low")) + 6)
 	p:Add(select(2, UI.Slider(p, p.y, "Ammo: warn at", "ammoLow", 0, 1000, 50, " left")) + 8)
 end

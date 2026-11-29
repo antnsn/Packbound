@@ -35,6 +35,9 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 		petMood = true, pmSize = 32, -- the wolf mood icon (PetMood.lua)
 		pmPoint = { "CENTER", "UIParent", "CENTER", -400, 200 },
 		petRanks = {}, petRanksImported = {}, petStable = {}, -- character -> known pet ability ranks, OneForAll read, stabled pets (PetRanks.lua)
+		teacher = true, teacherSound = false, teacherChat = false, teacherLower = false, -- the teacher card (PetTeacher.lua)
+		teacherIgnore = { Cower = true }, -- abilities that never show it
+		trPoint = { "CENTER", "UIParent", "CENTER", 0, 200 },
 		ammo = true, ammoLow = 200, vendors = {}, -- NPC id -> an ammo vendor met in play (Vendor.lua)
 		amPoint = { "CENTER", "UIParent", "CENTER", 250, 200 },
 		aspect = true, aspectChoice = "Hawk",
