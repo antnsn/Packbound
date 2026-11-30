@@ -80,6 +80,10 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.3.3
+
+- **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
+
 ### 0.3.2
 
 - **Counterattack, painted**: crossed daggers on a burst of fire, light running up the blade, like Shadowbound's Riposte. **Painted Counterattack** on the Procs page switches back to the game's icon.
