@@ -1,5 +1,5 @@
 -- The aspect card: no aspect up out of combat → click casts the chosen one (Hawk by default).
--- Cheetah and Pack count as travelling and don't nag. Trueshot Aura as a buff timer when known.
+-- Cheetah and Pack count as travelling and don't nag. Trueshot Aura (trained on Forever) as a buff timer when known.
 local _, ns = ...
 if ns.disabled then return end
 local D = ns.DATA
@@ -62,12 +62,13 @@ function M:Init()
 	M:Update()
 end
 
+local function Trueshot() return ns.BestRank(D.trueshot) end -- the best rank known, or nil
 ns.MakeBuffTimer({
 	key = "trueshot", point = "taPoint", frameName = "PackboundTrueshotFrame",
 	label = "Trueshot Aura", icon = 132329,
-	names = function() return { ns.SpellName(D.trueshot) or "Trueshot Aura" } end,
-	active = function() return Known(D.trueshot) end,
-	cast = function() return Known(D.trueshot) and ns.SpellName(D.trueshot) or nil end,
+	names = function() return { ns.SpellName(D.trueshot[#D.trueshot]) or "Trueshot Aura" } end, -- every rank has the same name
+	active = function() return Trueshot() ~= nil end,
+	cast = function() local id = Trueshot() return id and ns.SpellName(id) or nil end,
 	explain = ns.Help.trueshot,
 	goneText = "Missing: click to cast",
 })

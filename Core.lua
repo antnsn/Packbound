@@ -7,12 +7,14 @@ local Bound = LibStub("LibBound-1.0")
 ns.DATA = {
 	-- usable for a few seconds: Mongoose Bite after the target dodges, Counterattack (talent) after you parry
 	mongoose = { 1495, 14269, 14270, 14271 },
-	counterattack = { 19306, 20909, 20910 },
+	counterattack = { 19306, 1242634, 20909, 20910 }, -- 1242634: Forever's rank 2 (wowhead Forever spellbook)
 	callPet = 883, revivePet = 982, feedPet = 6991,
 	aspects = {
 		Hawk = 13165, Monkey = 13163, Wild = 20043, Beast = 13161, Cheetah = 5118, Pack = 13159,
 	},
-	trueshot = 19506,
+	-- Trueshot Aura is trained on Forever (a talent in Classic), lowest rank first; 1299346/1299348 are
+	-- Forever's ranks 1-2 (wowhead Forever talent and spellbook changes)
+	trueshot = { 1299346, 1299348, 19506, 20905, 20906 },
 	ammoSlot = 0, rangedSlot = 18,
 	-- weapon subclasses that shoot ammo: bows, guns, crossbows
 	ammoWeapons = { [2] = true, [3] = true, [18] = true },

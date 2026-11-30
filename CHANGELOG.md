@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.4
 
+- **Trueshot Aura is trained on Forever** (from level 25, a talent in Classic): Packbound now knows all its ranks, including Forever's new ranks 1 and 2, so the timer shows from the first rank.
+- **Counterattack**: Forever's new rank 2 counts too.
 - **/pack procs** prints what the proc watches set up, for bug reports. From LibBound.
 - Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
 

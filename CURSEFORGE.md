@@ -28,7 +28,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **Ammo**: a card when your arrows or bullets run low (with a bow, gun or crossbow equipped).
 - **Nearest ammo vendor**: the ammo card names the closest vendor on your side who sells your kind of ammo. Click it, or type `/pack ammo`, for a waypoint. Packbound knows the ammo vendors all over the world (no other addon needed) and corrects its list with every one you open.
 - **Aspect**: a card when no aspect is up. Click to cast yours (Hawk, Monkey or Wild). Cheetah and Pack count as travelling.
-- **Trueshot Aura** as a timer when you have the talent.
+- **Trueshot Aura** as a timer once you have learned it.
 
 ![The ammo card](https://antnsn.github.io/Packbound/screenshots/frames/ampoint.png)
 
@@ -80,6 +80,13 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.3.4
+
+- **Trueshot Aura is trained on Forever** (from level 25, a talent in Classic): Packbound now knows all its ranks, including Forever's new ranks 1 and 2, so the timer shows from the first rank.
+- **Counterattack**: Forever's new rank 2 counts too.
+- **/pack procs** prints what the proc watches set up, for bug reports. From LibBound.
+- Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
+
 ### 0.3.3
 
 - **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
