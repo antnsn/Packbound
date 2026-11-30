@@ -40,7 +40,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 ![The travel panel beside the game menu](https://antnsn.github.io/Packbound/screenshots/travel.png)
 
 ## Also in it
-- **Mongoose Bite and Counterattack**: their icons (Mongoose Bite painted) show while you can press them, in combat too (Procs page, sound optional).
+- **Mongoose Bite and Counterattack**: their painted icons show while you can press them, in combat too (Procs page, sound optional).
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
@@ -79,6 +79,10 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.3.2
+
+- **Counterattack, painted**: crossed daggers on a burst of fire, light running up the blade, like Shadowbound's Riposte. **Painted Counterattack** on the Procs page switches back to the game's icon.
+
 ### 0.3.1
 
 - **Mongoose Bite and Counterattack** (new **Procs** page): their icons show while you can press them (after the target dodges, after you parry), in combat too; Mongoose Bite as a painted axe striking through red streaks (or the game's icon); dimmed while mana is short. A sound if you like.
