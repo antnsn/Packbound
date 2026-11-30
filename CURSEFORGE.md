@@ -79,6 +79,11 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.3.1
+
+- **Mongoose Bite and Counterattack** (new **Procs** page): their icons show while you can press them (after the target dodges, after you parry), in combat too; Mongoose Bite as a painted axe striking through red streaks (or the game's icon); dimmed while mana is short. A sound if you like.
+- Also from 0.3.1 beta 1 below: **Unlock frames** in the options window steps the window aside while you drag.
+
 ### 0.3.1 beta 1
 
 - **Unlock frames** in the options window steps the window aside so you can drag the frames; locking them brings it back. From LibBound.
