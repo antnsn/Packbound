@@ -39,7 +39,8 @@ elseif m == "painted" then
 	wb.check(mb.painted:IsShown() and not mb.classic:IsShown(), "Mongoose Bite painted by default")
 	wb.expect("on the sheet while it plays", mb.paintTex:GetTexture(), ns.MEDIA .. "MongooseBiteLoop")
 	light(19306, true)
-	wb.check(ca.classic:IsShown() and not ca.painted, "Counterattack has no painting yet: the game's icon")
+	wb.check(ca.painted:IsShown() and not ca.classic:IsShown(), "Counterattack painted too")
+	wb.expect("its own sheet", ca.paintTex:GetTexture(), ns.MEDIA .. "CounterattackLoop")
 elseif m == "options" then
 	wb.slash("/pack")
 	for i, p in ipairs(ns.optionsState.pages) do if p.title == "Procs" then ns.optionsState.Select(i) end end

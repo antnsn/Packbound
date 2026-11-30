@@ -41,6 +41,13 @@ ART = {
                      wisp=(255, 50, 30), wisp_core=(255, 210, 190), wisp_from="fire",
                      wisps=26, wisp_size=(2.5, 4.5),
                      spot=((0.31, 0.53), 0.06, (180, 255, 120)), seed=17),
+    # Counterattack: the same painting as Shadowbound's Riposte (the maintainer's choice). two crossed daggers on a burst of fire: light runs up the front blade to its point and flashes
+    # there, sparks fly out from where the blades cross
+    "counterattack": dict(name="Counterattack", back=(0.08, 0.88), tip=(0.92, 0.10), glint=(0.90, 0.12),
+                    halo_wide=(255, 110, 20), halo_tight=(255, 200, 120),
+                    fire_light=(255, 240, 170), metal_light=(255, 255, 250), sweep_gain=0.6,
+                    wisp=(255, 150, 40), wisp_core=(255, 245, 200), wisp_from="fire", wisp_dir="radial",
+                    wisp_center=(0.52, 0.50), wisps=30, wisp_size=(3.0, 5.5), seed=11),
 }
 
 

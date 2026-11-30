@@ -15,5 +15,7 @@ Bound.InstallReactiveWatch(ns, {
 	{ key = "counterattack", ranks = ns.DATA.counterattack, name = "Counterattack", cooldown = 5,
 		icon = "Interface\\Icons\\Ability_Warrior_Challange",
 		explain = "After you parry, Counterattack (talent) can be used for a few seconds. The icon shows while you can press it, dimmed while mana is short.",
-		point = { "CENTER", "UIParent", "CENTER", 35, -170 } },
+		point = { "CENTER", "UIParent", "CENTER", 35, -170 },
+		art = { size = 64, file = ns.MEDIA .. "Counterattack", explain = "Painted crossed daggers on a burst of fire (the same as Shadowbound's Riposte): light runs up the blade and sparks fly. Untick for the game's icon.",
+			loop = { file = ns.MEDIA .. "CounterattackLoop", cols = 16, rows = 8, frames = 96, duration = 4 } } },
 })

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- **Counterattack, painted**: crossed daggers on a burst of fire, light running up the blade, like Shadowbound's Riposte. **Painted Counterattack** on the Procs page switches back to the game's icon.
+
 ## 0.3.1
 
 - **Mongoose Bite and Counterattack** (new **Procs** page): their icons show while you can press them (after the target dodges, after you parry), in combat too; Mongoose Bite as a painted axe striking through red streaks (or the game's icon); dimmed while mana is short. A sound if you like.

@@ -14,7 +14,7 @@ Two hunter melee attacks only work for a few seconds: **Mongoose Bite** after yo
 ## What it shows
 
 - **Mongoose Bite, painted** (on by default): an axe striking through red streaks, light running to its edge, its gem glowing. Untick **Painted Mongoose Bite** for the game's icon.
-- **Counterattack**: the game's icon with a lit border (no painting yet).
+- **Counterattack, painted** (on by default): crossed daggers on a burst of fire, light running up the blade. Untick **Painted Counterattack** for the game's icon.
 - **Dimmed blue** while it is up but your mana is short.
 - Nothing while it is on cooldown after you used it, or before you have learned it.
 
@@ -25,5 +25,5 @@ Move them with `/pack unlock`.
 
 ## Settings
 
-In `/pack`, page **Procs**, for each: **Show <ability>** (on by default), **Painted Mongoose Bite** (on by default) and **Sound when <ability> is
+In `/pack`, page **Procs**, for each: **Show <ability>** (on by default), **Painted <ability>** (on by default) and **Sound when <ability> is
 ready** (off by default; once each time it lights up).
