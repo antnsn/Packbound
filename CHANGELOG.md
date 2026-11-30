@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
+
 ## 0.3.2
 
 - **Counterattack, painted**: crossed daggers on a burst of fire, light running up the blade, like Shadowbound's Riposte. **Painted Counterattack** on the Procs page switches back to the game's icon.
