@@ -2,7 +2,7 @@
 title: Aspects and Trueshot Aura
 parent: Features
 nav_order: 3
-description: A card when no aspect is up, and a timer for Trueshot Aura once you have the talent.
+description: A card when no aspect is up, and a timer for Trueshot Aura once you have learned it.
 ---
 
 # Aspects and Trueshot Aura
@@ -26,12 +26,12 @@ An aspect is a hunter stance: Aspect of the Hawk gives ranged attack power, Monk
 
 ### Trueshot Aura
 
-Trueshot Aura is a Marksmanship talent that gives you and your group more attack power. Once you have it, Packbound follows it like a long buff:
+Trueshot Aura gives you and your group more attack power. On Forever it is trained from level 25 (in Classic it was a talent). Once you have it, Packbound follows it like a long buff:
 
 - With 1 minute left, it warns you in chat and in the middle of the screen ("Trueshot Aura: 1 min left"), and a card counts down the time.
 - When it is gone, a faded card says "Missing: click to cast", and you get one "Trueshot Aura is gone, rebuff" reminder, out of combat and while alive.
 - A click on either card casts Trueshot Aura.
-- Without the talent, nothing about Trueshot Aura shows.
+- Before you have learned it, nothing about Trueshot Aura shows.
 
 ## How to use it
 

@@ -26,7 +26,7 @@ Packbound shows a card when one of these needs you. Click the card and it fixes 
 
 - **Your pet.** A card when your pet isn't out, has died or is hungry. Click to call, revive or feed it. [More](features/pet.html)
 - **Ammo and the nearest ammo vendor.** A card when your arrows or bullets run low. It names the closest vendor who sells your kind of ammo; click for a waypoint. [More](features/ammo.html)
-- **Aspects and Trueshot Aura.** A card when no aspect is up, and a timer for Trueshot Aura once you have the talent. [More](features/aspects.html)
+- **Aspects and Trueshot Aura.** A card when no aspect is up, and a timer for Trueshot Aura once you have learned it. [More](features/aspects.html)
 - **Travel panel.** Press Escape: beside the game menu you get Aspect of the Cheetah, Aspect of the Pack, the nearest ammo vendor and your Hearthstone. [More](features/travel-panel.html)
 - **Buff key.** One key that casts what the top card asks for. [More](features/buff-key.html)
 - **Well-Rested and Well Fed.** A warning before they run out. [More](features/well-rested-and-well-fed.html)
