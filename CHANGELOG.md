@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **/pack procs** prints what the proc watches set up, for bug reports. From LibBound.
 - Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
 
 ## 0.3.3
