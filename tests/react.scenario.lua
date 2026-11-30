@@ -1,4 +1,4 @@
---@moods: mongoose counterattack ranks unknown options
+--@moods: mongoose counterattack ranks unknown options painted
 -- Mongoose Bite and Counterattack (Procs.lua, LibBound ReactiveWatch): shown while usable
 local T = dofile(wb.dir .. "/tests/_hunter.lua")
 local m = wb.mood
@@ -33,6 +33,13 @@ elseif m == "ranks" then
 elseif m == "unknown" then
 	light(1495, true); light(19306, true)
 	wb.check(not wb.shown(MB) and not wb.shown(CA), "not learned: hidden")
+elseif m == "painted" then
+	light(1495, true)
+	local mb, ca = ns.reactiveWatches[1], ns.reactiveWatches[2]
+	wb.check(mb.painted:IsShown() and not mb.classic:IsShown(), "Mongoose Bite painted by default")
+	wb.expect("on the sheet while it plays", mb.paintTex:GetTexture(), ns.MEDIA .. "MongooseBiteLoop")
+	light(19306, true)
+	wb.check(ca.classic:IsShown() and not ca.painted, "Counterattack has no painting yet: the game's icon")
 elseif m == "options" then
 	wb.slash("/pack")
 	for i, p in ipairs(ns.optionsState.pages) do if p.title == "Procs" then ns.optionsState.Select(i) end end

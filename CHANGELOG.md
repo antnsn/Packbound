@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Mongoose Bite and Counterattack** (new **Procs** page): their icons show while you can press them (after the target dodges, after you parry), in combat too; dimmed while mana is short. A sound if you like.
+- **Mongoose Bite and Counterattack** (new **Procs** page): their icons show while you can press them (after the target dodges, after you parry), in combat too; Mongoose Bite as a painted axe striking through red streaks (or the game's icon); dimmed while mana is short. A sound if you like.
 
 ## 0.3.1 beta 1
 
