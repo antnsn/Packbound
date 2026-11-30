@@ -49,3 +49,9 @@ In `/pack`, page **Extras**. The sections **Well-Rested** and **Well Fed** have 
 **Right after login or a loading screen,** Packbound waits five seconds before it says a buff is gone, because the game may not have filled in your buffs yet.
 
 **"Well Fed is gone" doesn't show** when **Keep following it after it's gone** is on: then you get the card and the rebuff reminder instead.
+
+## Riding and in town
+
+On the **Skin** page, under **General**: **Hide buff cards while mounted** and **Hide them in
+cities and inns** (both off by default). While one applies, every buff card and its warnings
+wait; a warning that was due comes when you get off or leave town.
