@@ -33,16 +33,6 @@ While your bags are open, a card on top of them names the nearest ammo vendor, t
 - It shows only with a bow, gun or crossbow equipped, and not in combat.
 - It shows whatever ammo you have left. To see it only when you run low, use the ammo card.
 
-### A star on the vendor
-
-After a waypoint to the vendor (a click on a card, the travel panel or `/pack ammo`), your [buff key](buff-key.html) can put a star on it:
-
-- When the vendor is your target, under your mouse or has a nameplate (with friendly nameplates on), the next press of the buff key stars it.
-- Only when it has no star yet, so a second press doesn't take it off again. Once you open the vendor, Packbound stops looking for it.
-- In a raid only when you are the leader or an assistant (the game's rule for markers).
-
-The game doesn't let addons set markers on their own (it says "has been blocked from an action only available to the Blizzard UI"), so it needs your key press.
-
 ### Where the vendor list comes from
 
 Packbound brings its own list of 128 ammo vendors from all over the world. You don't need Questie or any other addon.
@@ -73,7 +63,6 @@ In `/pack`, page **Pet & ammo**:
 | Warn when ammo runs low | On | The ammo card. |
 | Ammo: warn at | 200 left | The card shows at this many or fewer. 0 to 1000, in steps of 50. At 0 it shows only when you are out. |
 | Nearest ammo vendor on my bags | On | The card on top of your open bags. |
-| Star the ammo vendor with the buff key | On | The star above. |
 
 ## Good to know
 

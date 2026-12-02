@@ -46,7 +46,7 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 		teacherIgnore = { Cower = true }, -- abilities that never show it
 		petsMine = true, -- the Pets window: only abilities my pets can learn
 		trPoint = { "CENTER", "UIParent", "CENTER", 0, 200 },
-		ammo = true, ammoBags = true, ammoMark = true, ammoLow = 200, vendors = {}, -- NPC id -> an ammo vendor met in play (Vendor.lua)
+		ammo = true, ammoBags = true, ammoLow = 200, vendors = {}, -- NPC id -> an ammo vendor met in play (Vendor.lua)
 		amPoint = { "CENTER", "UIParent", "CENTER", 250, 200 },
 		aspect = true, aspectChoice = "Hawk",
 		aspectSwap = true, travelChoice = "Cheetah", -- the buff key swaps travel and fighting aspect (Aspect.lua)
