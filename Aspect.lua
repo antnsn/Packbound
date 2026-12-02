@@ -33,6 +33,8 @@ ns.TravelAspectSpell = TravelSpell
 
 -- Hidden buffs mean a fight (Forever hides them in combat): then the fighting aspect, never Cheetah.
 function ns.buffKeyIdle()
+	local mark = ns.AmmoMarkMacro and ns.AmmoMarkMacro() -- first a star on the ammo vendor (Vendor.lua)
+	if mark then return mark end
 	if not ns.db.aspectSwap or IsMounted() then return nil end
 	local buffs, hidden = ns.ReadPlayerBuffs()
 	local spell
