@@ -16,7 +16,6 @@ Press one key, out of combat, and Packbound does what the top card asks for: cal
   1. **[Your pet](pet.html):** call it, revive it or feed it.
   2. **[No aspect](aspects.html):** cast your aspect.
   3. **[Trueshot Aura](aspects.html#trueshot-aura):** cast it when it is about to run out or gone.
-- After a waypoint to an ammo vendor, when you can see the vendor, a press [puts a star on it](ammo.html#a-star-on-the-vendor).
 - With no card to follow, a press [swaps aspects](aspects.html#swap-with-the-buff-key): from Cheetah or the Pack to your aspect, from any other to Cheetah (or the Pack).
 - With the swap turned off and nothing to do, a press says "nothing to buff right now." in chat.
 - **In combat** a press casts your aspect (Hawk, or the one you picked), so a fight that catches you in Cheetah is one press away from Hawk. With the swap off, the key does nothing in combat.

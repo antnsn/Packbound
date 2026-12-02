@@ -66,7 +66,7 @@ local function Vendors(kind)
 			local cont, world = Safe(C_Map.GetWorldPosFromMapPos, v.map, CreateVector2D(v.x, v.y))
 			if world then
 				local wx, wy = world:GetXY()
-				out[#out + 1] = { npc = v.npc, name = v.name, map = v.map, x = v.x, y = v.y, cont = cont, wx = wx, wy = wy }
+				out[#out + 1] = { name = v.name, map = v.map, x = v.x, y = v.y, cont = cont, wx = wx, wy = wy }
 			end
 		end
 	end
@@ -97,7 +97,7 @@ function ns.NearestAmmoVendor()
 	end
 	if not best then return nil, "none" end
 	local info = Safe(C_Map.GetMapInfo, best.map)
-	return { npc = best.npc, name = best.name, zone = info and info.name or "?", map = best.map, x = best.x, y = best.y,
+	return { name = best.name, zone = info and info.name or "?", map = best.map, x = best.x, y = best.y,
 		yards = math.floor(math.sqrt(bestD) + 0.5) }
 end
 
@@ -130,7 +130,6 @@ function ns.WaypointToAmmo()
 		return
 	end
 	local set = ns.Waypoint(v.map, v.x * 100, v.y * 100, v.name)
-	ns.ammoMarkNpc = v.npc -- the buff key stars it once you can see it (ns.AmmoMarkMacro)
 	ns.Print(("nearest ammo vendor: %s, %s (%.1f, %.1f), %d yards. %s"):format(
 		v.name, v.zone, v.x * 100, v.y * 100, v.yards,
 		set and "Waypoint set." or "No waypoint here: look for it on the map."))
@@ -192,60 +191,6 @@ local function Learn()
 	ns.VendorsChanged()
 end
 
--- the NPC id in a unit's GUID, or nil (a player, a pet, nothing, or hidden)
-local function NpcId(unit)
-	local guid = Safe(UnitGUID, unit)
-	if type(guid) ~= "string" or ns.IsSecret(guid) then return nil end
-	local unitType, _, _, _, _, id = strsplit("-", guid)
-	if unitType ~= "Creature" then return nil end
-	return tonumber(id)
-end
-
--- The star on the vendor you have a waypoint to. Addons may not set raid markers on Forever
--- (SetRaidTarget is blocked), but the game's own /tm in the buff key's macro may: when that vendor
--- is your target, under your mouse or has a nameplate, and has no star yet, the next press stars it.
--- Out of combat (the buff key's rule), and in a raid only as leader or assistant.
-local MARK_UNITS = { "target", "mouseover" }
-for i = 1, 40 do MARK_UNITS[#MARK_UNITS + 1] = "nameplate" .. i end
-function ns.AmmoMarkMacro()
-	local npc = ns.ammoMarkNpc
-	if not npc or not ns.db.ammoMark or ns.InCombat() then return nil end
-	if Safe(IsInRaid) and not (Safe(UnitIsGroupLeader, "player") or Safe(UnitIsGroupAssistant, "player")) then return nil end
-	for _, unit in ipairs(MARK_UNITS) do
-		if NpcId(unit) == npc then
-			local idx = Safe(GetRaidTargetIndex, unit)
-			if ns.IsSecret(idx) or idx == 1 then return nil end -- starred already: /tm 1 again would take it off
-			return ("/tm [@%s] 1"):format(unit)
-		end
-	end
-	return nil
-end
-
--- keep the key's star macro on the right unit: rewrite it when the units it looks at change, and
--- stop looking once a press has set the star (a second /tm 1 would take it off)
-local MarkWatch = {}
-ns.modules[#ns.modules + 1] = MarkWatch
-function MarkWatch:Init()
-	local w = CreateFrame("Frame")
-	for _, e in ipairs({ "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT", "NAME_PLATE_UNIT_ADDED",
-		"NAME_PLATE_UNIT_REMOVED", "RAID_TARGET_UPDATE" }) do w:RegisterEvent(e) end
-	w:SetScript("OnEvent", function()
-		if ns.ammoMarkNpc and ns.RefreshBuffKey and not InCombatLockdown() then ns.RefreshBuffKey() end
-	end)
-	local key = rawget(_G, ns.addonName .. "BuffKey")
-	if key then
-		key:HookScript("PostClick", function(self, _, down)
-			local useDown = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown")
-			if (down and not useDown) or (not down and useDown) then return end -- the phase that didn't act
-			local mt = self:GetAttribute("macrotext")
-			if type(mt) == "string" and mt:find("^/tm ") then ns.ammoMarkNpc = nil end
-		end)
-	end
-end
-
 local f = CreateFrame("Frame")
 f:RegisterEvent("MERCHANT_SHOW")
-f:SetScript("OnEvent", function(...)
-	if ns.ammoMarkNpc and NpcId("npc") == ns.ammoMarkNpc then ns.ammoMarkNpc = nil end -- you got there
-	Learn(...)
-end)
+f:SetScript("OnEvent", Learn)
