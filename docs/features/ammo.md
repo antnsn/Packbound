@@ -25,6 +25,14 @@ A card when your arrows or bullets run low. It names the closest vendor on your 
 - **Your continent.** It picks the closest one on the continent you are on.
 - The nearest vendor is worked out again every five seconds while the card shows, so it follows you as you travel.
 
+### On your bags
+
+While your bags are open, a card on top of them names the nearest ammo vendor, the zone and how far away it is. A click sets the same waypoint as `/pack ammo`.
+
+- It works with EllesmereUI's bags and with the game's own bags (one bag window or separate bags: it sits on the backpack).
+- It shows only with a bow, gun or crossbow equipped, and not in combat.
+- It shows whatever ammo you have left. To see it only when you run low, use the ammo card.
+
 ### Where the vendor list comes from
 
 Packbound brings its own list of 128 ammo vendors from all over the world. You don't need Questie or any other addon.
@@ -39,7 +47,7 @@ It also learns: every time you open a vendor who sells arrows or bullets, Packbo
 2. When the card shows, click it, or type `/pack ammo`.
 3. Packbound puts a waypoint on the map and tracks it, and says in chat who the vendor is, the zone, the map coordinates and how many yards away it is.
 
-The nearest vendor is also on the [travel panel](travel-panel.html) beside the Escape menu, with the same click.
+The nearest vendor is also on the [travel panel](travel-panel.html) beside the Escape menu and [on your bags](#on-your-bags), with the same click.
 
 {: .tip }
 If you use TomTom, Packbound adds a TomTom waypoint too.
@@ -54,6 +62,7 @@ In `/pack`, page **Pet & ammo**:
 | --- | --- | --- |
 | Warn when ammo runs low | On | The ammo card. |
 | Ammo: warn at | 200 left | The card shows at this many or fewer. 0 to 1000, in steps of 50. At 0 it shows only when you are out. |
+| Nearest ammo vendor on my bags | On | The card on top of your open bags. |
 
 ## Good to know
 

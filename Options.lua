@@ -16,6 +16,8 @@ local function PetPage(UI)
 	p:Add(select(2, UI.Slider(p, p.y, "Mood icon size", "pmSize", 20, 64, 2, " px")) + 10)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "ammo", "Warn when ammo runs low")) + 6)
 	p:Add(select(2, UI.Slider(p, p.y, "Ammo: warn at", "ammoLow", 0, 1000, 50, " left")) + 8)
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "ammoBags", "Nearest ammo vendor on my bags",
+		"While your bags are open, a card on top of them names the nearest ammo vendor. Click it for a waypoint. EllesmereUI bags or the game's own.")) + 6)
 end
 
 -- the teacher card and the Pets window (PetTeacher.lua, PetWindow.lua)
