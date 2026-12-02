@@ -18,6 +18,8 @@ local function PetPage(UI)
 	p:Add(select(2, UI.Slider(p, p.y, "Ammo: warn at", "ammoLow", 0, 1000, 50, " left")) + 8)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "ammoBags", "Nearest ammo vendor on my bags",
 		"While your bags are open, a card on top of them names the nearest ammo vendor. Click it for a waypoint. EllesmereUI bags or the game's own.")) + 6)
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "ammoMark", "Star the ammo vendor with the buff key",
+		"After a waypoint to the vendor: when you see it (target, mouse or nameplate), your buff key puts a star on it. The game doesn't let addons do it by themselves.")) + 6)
 end
 
 -- the teacher card and the Pets window (PetTeacher.lua, PetWindow.lua)

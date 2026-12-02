@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **A star on the ammo vendor**: after a waypoint to it, your buff key puts a star on the vendor once you see it (target, mouse or nameplate). The game blocks addons from setting markers on their own, so it takes the key press.
 - **The nearest ammo vendor on your bags**: while your bags are open, a card on top of them names the nearest ammo vendor; a click sets the waypoint, like `/pack ammo`. EllesmereUI's bags or the game's own (page Pet & ammo).
 - **The buff key swaps aspects**: with nothing else to cast, a press goes from Cheetah or the Pack to your aspect, and from your aspect to Cheetah (or the Pack, page Aspects). In combat it casts your aspect, so a fight that catches you in Cheetah is one press from Hawk (or Monkey, if you picked it). From LibBound 59.
 
