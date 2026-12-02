@@ -1,0 +1,52 @@
+--@moods: hawk cheetah pack nopack off combat secret monkey
+-- The buff key's idle cast: Hawk → Cheetah (or the Pack), Cheetah/Pack → Hawk
+local T = dofile(wb.dir .. "/tests/_hunter.lua")
+local m = wb.mood
+T.hunter({ 13165, 13163, 5118, m ~= "nopack" and 13159 or nil })
+local s = wb.state
+s.auras.player = { wb.aura("Aspect of the Hawk", 13165, 3600) }
+if m == "cheetah" then s.auras.player = { wb.aura("Aspect of the Cheetah", 5118, 3600) } end
+if m == "secret" then s.auras.player = { wb.aura("<restricted>", 1, 3600) } end
+if m == "pack" then s.auras.player = { wb.aura("Aspect of the Pack", 13159, 3600) } end
+local db = { buffKey = "F" }
+if m == "pack" or m == "nopack" then db.travelChoice = "Pack" end
+if m == "off" then db.aspectSwap = false end
+if m == "monkey" then db.aspectChoice = "Monkey"; s.auras.player = { wb.aura("Aspect of the Cheetah", 5118, 3600) } end
+wb.login({ saved = { PackboundDB = db } })
+wb.advance(7)
+local key = wb.frame("PackboundBuffKey")
+local mt = key:GetAttribute("macrotext")
+if m == "hawk" then
+	wb.expect("hawk up: the key casts Cheetah", mt, "/cast [nocombat] Aspect of the Cheetah")
+	wb.setAuras({ wb.aura("Aspect of the Cheetah", 5118, 3600) })
+	wb.advance(1)
+	wb.expect("and back to Hawk", key:GetAttribute("macrotext"), "/cast [nocombat] Aspect of the Hawk")
+elseif m == "cheetah" or m == "pack" then
+	wb.expect(m .. " up: the key casts Hawk", mt, "/cast [nocombat] Aspect of the Hawk")
+elseif m == "nopack" then
+	wb.expect("pack chosen, not learned: Cheetah", mt, "/cast [nocombat] Aspect of the Cheetah")
+elseif m == "off" then
+	wb.expect("swap off: nothing", mt, "")
+elseif m == "combat" then
+	wb.setAuras({ wb.aura("Aspect of the Cheetah", 5118, 3600) })
+	wb.advance(1)
+	wb.combat(true)
+	wb.advance(1)
+	wb.expect("in combat the key runs a macro", key:GetAttribute("type"), "macro")
+	wb.expect("the fighting aspect, never toggled off", key:GetAttribute("macrotext"), "/cast !Aspect of the Hawk")
+	wb.combat(false)
+	wb.advance(1)
+	wb.expect("after the fight: out of Cheetah again", key:GetAttribute("macrotext"), "/cast [nocombat] Aspect of the Hawk")
+elseif m == "monkey" then
+	wb.expect("survival: Cheetah → Monkey", mt, "/cast [nocombat] Aspect of the Monkey")
+	wb.combat(true)
+	wb.advance(1)
+	wb.expect("and Monkey in combat", key:GetAttribute("macrotext"), "/cast !Aspect of the Monkey")
+elseif m == "secret" then
+	wb.expect("hidden buffs: the fighting aspect", mt, "/cast !Aspect of the Hawk")
+end
+if m == "off" then
+	wb.combat(true)
+	wb.advance(1)
+	wb.expect("swap off: the key stays off in combat", key:GetAttribute("type"), "none")
+end

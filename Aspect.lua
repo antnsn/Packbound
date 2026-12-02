@@ -1,5 +1,5 @@
 -- The aspect card: no aspect up out of combat → click casts the chosen one (Hawk by default).
--- Cheetah and Pack count as travelling and don't nag. Trueshot Aura (trained on Forever) as a buff timer when known.
+-- Cheetah and Pack count as travelling and don't nag; the buff key swaps between them and the chosen one. Trueshot Aura (trained on Forever) as a buff timer when known.
 local _, ns = ...
 if ns.disabled then return end
 local D = ns.DATA
@@ -18,6 +18,37 @@ function ns.AspectSpell()
 		if D.aspects[k] and Known(D.aspects[k]) then return AspectName(k) end
 	end
 	return nil
+end
+
+-- The buff key's idle cast (LibBound 59): with nothing else to do, swap aspects. In Cheetah or the
+-- Pack → your fighting aspect; in any other → Cheetah (or the Pack when chosen and learned).
+ns.TRAVEL_CHOICES = { "Cheetah", "Pack" }
+local function TravelSpell()
+	for _, k in ipairs({ ns.db.travelChoice, "Cheetah" }) do
+		if D.aspects[k] and Known(D.aspects[k]) then return AspectName(k) end
+	end
+	return nil
+end
+ns.TravelAspectSpell = TravelSpell
+
+-- Hidden buffs mean a fight (Forever hides them in combat): then the fighting aspect, never Cheetah.
+function ns.buffKeyIdle()
+	if not ns.db.aspectSwap or IsMounted() then return nil end
+	local buffs, hidden = ns.ReadPlayerBuffs()
+	local spell
+	if hidden or ns.InCombat() then
+		spell = ns.AspectSpell()
+		return spell and ("/cast !" .. spell) or nil
+	end
+	if buffs[AspectName("Cheetah")] or buffs[AspectName("Pack")] then spell = ns.AspectSpell() else spell = TravelSpell() end
+	return spell and ("/cast [nocombat] " .. spell) or nil
+end
+
+-- In combat the key casts your fighting aspect (LibBound 59); "!" so a press never turns it off.
+function ns.buffKeyCombat()
+	if not ns.db.aspectSwap then return nil end
+	local spell = ns.AspectSpell()
+	return spell and ("/cast !" .. spell) or nil
 end
 
 local M = {}

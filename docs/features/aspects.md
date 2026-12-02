@@ -33,6 +33,15 @@ Trueshot Aura gives you and your group more attack power. On Forever it is train
 - A click on either card casts Trueshot Aura.
 - Before you have learned it, nothing about Trueshot Aura shows.
 
+### Swap with the buff key
+
+With nothing else to cast, the [buff key](buff-key.html) swaps aspects for you:
+
+- In **Cheetah or the Pack**, a press casts your aspect (the one under **Aspect to cast**).
+- In **any other aspect**, a press casts your travel aspect: Cheetah, or the Pack if you picked it and have learned it.
+- **In combat**, a press always casts your aspect, never Cheetah. Pressing it when the aspect is already up does nothing, so you can't turn it off by mistake.
+- Survival hunters who fight in Monkey: set **Aspect to cast** to Monkey, and the swap and the combat press use Monkey.
+
 ## How to use it
 
 1. Type `/pack` and open the **Aspects** page.
@@ -52,6 +61,13 @@ In `/pack`, page **Aspects**:
 | Warn when no aspect is up | On | The aspect card. |
 | Aspect to cast | Hawk | Hawk, Monkey or Wild. The line under it says "Now: ..." or "No aspect learned yet (Hawk at level 10)." |
 
+Section **Swap with the buff key**:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| The buff key swaps travel and fighting aspect | On | The swap above, and the aspect cast in combat. Off: the key does nothing when no card asks for something, and nothing in combat. |
+| Travel aspect | Cheetah | Cheetah or Pack. The Pack dazes your whole group when something hits them. Without the Pack learned, Cheetah. |
+
 Section **Trueshot Aura**:
 
 | Setting | Default | What it does |
@@ -69,6 +85,6 @@ On Forever the game hides some of your buffs from addons in combat, so Packbound
 No. It is always 1 minute before it runs out.
 
 **I switched to Cheetah and the card went away.**
-That is on purpose: Cheetah and Pack are for travel, so Packbound doesn't ask you to switch back.
+That is on purpose: Cheetah and Pack are for travel, so Packbound doesn't ask you to switch back. Your buff key switches back in one press, also in combat.
 
 **Right after login or a loading screen,** Packbound waits five seconds before it says Trueshot Aura is missing, because the game may not have filled in your buffs yet.
