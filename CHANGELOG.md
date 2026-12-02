@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **The buff key swaps aspects**: with nothing else to cast, a press goes from Cheetah or the Pack to your aspect, and from your aspect to Cheetah (or the Pack, page Aspects). In combat it casts your aspect, so a fight that catches you in Cheetah is one press from Hawk (or Monkey, if you picked it). From LibBound 59.
+
 ## 0.3.4
 
 - **Trueshot Aura is trained on Forever** (from level 25, a talent in Classic): Packbound now knows all its ranks, including Forever's new ranks 1 and 2, so the timer shows from the first rank.

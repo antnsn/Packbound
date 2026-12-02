@@ -42,7 +42,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 ## Also in it
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
 - **Mongoose Bite and Counterattack**: their painted icons show while you can press them, in combat too (Procs page, sound optional).
-- **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
+- **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for; with nothing to do it swaps between Cheetah and your aspect, and in combat it casts your aspect.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
 - **Carrot on a Stick** (Extras page, off by default): worn while you ride, in the trinket slot you pick; your own trinket goes back on when you get off. Not in instances, and never in combat.

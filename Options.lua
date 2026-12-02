@@ -62,6 +62,13 @@ local function AspectPage(UI)
 		function() return ns.db.aspectChoice end,
 		function(v) ns.db.aspectChoice = v end,
 		function() local s = ns.AspectSpell() return s and ("Now: " .. s) or "No aspect learned yet (Hawk at level 10)." end)) + 10)
+	p:Add(UI.Section(p, p.y, "Swap with the buff key") + 2)
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "aspectSwap", "The buff key swaps travel and fighting aspect",
+		"When it has nothing else to cast: in Cheetah or the Pack it casts your aspect above, otherwise your travel aspect. In combat it always casts your aspect above.")) + 6)
+	p:Add(select(2, UI.Cycle(p, p.y, "Travel aspect", ns.TRAVEL_CHOICES,
+		function() return ns.db.travelChoice end,
+		function(v) ns.db.travelChoice = v end,
+		function() local s = ns.TravelAspectSpell() return s and ("Now: " .. s) or "No travel aspect learned yet (Cheetah at level 20)." end)) + 10)
 	p:Add(UI.Section(p, p.y, "Trueshot Aura") + 2)
 	local third = math.floor(W / 3)
 	UI.DBToggle(p, 0, p.y, third, "trueshot", "Show")

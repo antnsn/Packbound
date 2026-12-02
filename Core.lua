@@ -49,6 +49,7 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 		ammo = true, ammoLow = 200, vendors = {}, -- NPC id -> an ammo vendor met in play (Vendor.lua)
 		amPoint = { "CENTER", "UIParent", "CENTER", 250, 200 },
 		aspect = true, aspectChoice = "Hawk",
+		aspectSwap = true, travelChoice = "Cheetah", -- the buff key swaps travel and fighting aspect (Aspect.lua)
 		asPoint = { "CENTER", "UIParent", "CENTER", -250, 140 },
 		trueshot = true, trueshotMinutes = 1, trueshotSound = false, trueshotIcon = true, trueshotKeep = true,
 		taPoint = { "CENTER", "UIParent", "CENTER", 250, 140 },
