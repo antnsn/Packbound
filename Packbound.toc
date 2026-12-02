@@ -22,6 +22,7 @@ PetRanks.lua
 PetTeacher.lua
 Vendor.lua
 Ammo.lua
+BagAmmo.lua
 Aspect.lua
 Travel.lua
 PetWindow.lua
