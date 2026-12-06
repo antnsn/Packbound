@@ -1,5 +1,6 @@
 -- The aspect card: no aspect up out of combat → click casts the chosen one (Hawk by default).
--- Cheetah and Pack count as travelling and don't nag; the buff key swaps between them and the chosen one. Trueshot Aura (trained on Forever) as a buff timer when known.
+-- Cheetah and Pack count as travelling and don't nag; the buff key swaps between them and the chosen one.
+-- Optional: warn (or remove it) when you target an enemy or a fight starts in Cheetah or the Pack. Trueshot Aura (trained on Forever) as a buff timer when known.
 local _, ns = ...
 if ns.disabled then return end
 local D = ns.DATA
@@ -91,6 +92,88 @@ function M:Init()
 	f:RegisterUnitEvent("UNIT_AURA", "player")
 	f:SetScript("OnEvent", function() M:Update() end)
 	M:Update()
+end
+
+-- Cheetah or the Pack when you target an enemy or a fight starts: a warning, or (target, out of combat)
+-- the aspect is cancelled. The game blocks CancelUnitBuff in combat, and hides buffs there, so a fight
+-- is judged by what was up just before it, and then only warns (the buff key casts your aspect).
+ns.TRAVEL_TARGET_CHOICES = { "Off", "Warn", "Remove" }
+ns.TRAVEL_COMBAT_CHOICES = { "Off", "Warn" }
+local TRAVEL = { "Cheetah", "Pack" }
+local lastTravel, lastWarn = nil, 0
+
+-- the travel aspect up now, or nil; ok = false while buffs are hidden
+local function TravelUp()
+	local buffs, hidden = ns.ReadPlayerBuffs()
+	if hidden then return nil, false end
+	for _, k in ipairs(TRAVEL) do
+		local name = AspectName(k)
+		if buffs[name] then return name, true end
+	end
+	return nil, true
+end
+
+local function Hostile()
+	local ok, can = pcall(UnitCanAttack, "player", "target")
+	if not ok or ns.IsSecret(can) or not can then return false end
+	local ok2, dead = pcall(UnitIsDeadOrGhost, "target")
+	return not (ok2 and not ns.IsSecret(dead) and dead)
+end
+
+local function Warn(name)
+	local now = GetTime()
+	if now - lastWarn < 3 then return end
+	lastWarn = now
+	local msg = name .. " is still up"
+	if RaidNotice_AddMessage and RaidWarningFrame then
+		RaidNotice_AddMessage(RaidWarningFrame, msg, ChatTypeInfo and ChatTypeInfo["RAID_WARNING"] or { r = 1, g = 0.5, b = 0 })
+	end
+	PlaySound(SOUNDKIT and SOUNDKIT.RAID_WARNING or 8959, "Master")
+end
+
+-- cancels the named buff out of combat; true when it went
+local function Cancel(name)
+	if InCombatLockdown() or not CancelUnitBuff then return false end
+	for i = 1, 40 do
+		local ok, a = pcall(C_UnitAuras.GetAuraDataByIndex, "player", i, "HELPFUL")
+		if not ok or not a then return false end
+		if ns.Clean(a.name) == name then
+			return (pcall(CancelUnitBuff, "player", i))
+		end
+	end
+	return false
+end
+
+function ns.TravelTargetCheck()
+	local mode = ns.db.travelTarget
+	if mode ~= "Warn" and mode ~= "Remove" then return end
+	if ns.InCombat() or not Hostile() then return end
+	local name = TravelUp()
+	if not name then return end
+	if mode == "Remove" and Cancel(name) then
+		ns.Print(name .. " removed: you targeted an enemy.")
+	else
+		Warn(name)
+	end
+end
+
+do
+	local f = CreateFrame("Frame")
+	f:RegisterEvent("PLAYER_TARGET_CHANGED")
+	f:RegisterEvent("PLAYER_REGEN_DISABLED")
+	f:RegisterEvent("PLAYER_ENTERING_WORLD")
+	f:RegisterEvent("PLAYER_REGEN_ENABLED")
+	f:RegisterUnitEvent("UNIT_AURA", "player")
+	f:SetScript("OnEvent", function(_, e)
+		if e == "UNIT_AURA" or e == "PLAYER_ENTERING_WORLD" or e == "PLAYER_REGEN_ENABLED" then
+			local name, ok = TravelUp()
+			if ok then lastTravel = name end
+		elseif e == "PLAYER_TARGET_CHANGED" then
+			ns.TravelTargetCheck()
+		elseif ns.db.travelCombat == "Warn" and lastTravel then
+			Warn(lastTravel) -- PLAYER_REGEN_DISABLED: what was up just before the fight
+		end
+	end)
 end
 
 local function Trueshot() return ns.BestRank(D.trueshot) end -- the best rank known, or nil

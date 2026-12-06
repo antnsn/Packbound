@@ -42,6 +42,13 @@ With nothing else to cast, the [buff key](buff-key.html) swaps aspects for you:
 - **In combat**, a press always casts your aspect, never Cheetah. Pressing it when the aspect is already up does nothing, so you can't turn it off by mistake.
 - Survival hunters who fight in Monkey: set **Aspect to cast** to Monkey, and the swap and the combat press use Monkey.
 
+### Cheetah or the Pack near enemies
+
+Cheetah and the Pack daze you when something hits you. Packbound can catch you before that (both off by default):
+
+- **When you target an enemy**: *Warn* shows "Aspect of the Cheetah is still up" in the middle of the screen, with the raid warning sound. *Remove* turns the aspect off and says so in chat. Only out of combat, and only for an enemy you can attack that is alive. Tab-targeting through a pack gives one warning, not one per target.
+- **When a fight starts**: *Warn* gives the same warning as the fight begins, if Cheetah or the Pack was up just before. Press your [buff key](buff-key.html) to cast your aspect.
+
 ## How to use it
 
 1. Type `/pack` and open the **Aspects** page.
@@ -68,6 +75,13 @@ Section **Swap with the buff key**:
 | The buff key swaps travel and fighting aspect | On | The swap above, and the aspect cast in combat. Off: the key does nothing when no card asks for something, and nothing in combat. |
 | Travel aspect | Cheetah | Cheetah or Pack. The Pack dazes your whole group when something hits them. Without the Pack learned, Cheetah. |
 
+Section **Cheetah or the Pack near enemies**:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| When you target an enemy | Off | Off, Warn or Remove (turns the aspect off). Out of combat only. |
+| When a fight starts | Off | Off or Warn. |
+
 Section **Trueshot Aura**:
 
 | Setting | Default | What it does |
@@ -86,5 +100,8 @@ No. It is always 1 minute before it runs out.
 
 **I switched to Cheetah and the card went away.**
 That is on purpose: Cheetah and Pack are for travel, so Packbound doesn't ask you to switch back. Your buff key switches back in one press, also in combat.
+
+**Why can't Packbound turn off Cheetah when a fight starts?**
+The game doesn't let addons turn off a buff in combat, and on Forever it hides your buffs from addons there too. So a fight gets a warning, judged by what was up just before it. Your buff key casts your aspect in one press, which replaces Cheetah.
 
 **Right after login or a loading screen,** Packbound waits five seconds before it says Trueshot Aura is missing, because the game may not have filled in your buffs yet.
