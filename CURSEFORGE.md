@@ -41,6 +41,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 ![The travel panel beside the game menu](https://antnsn.github.io/Packbound/screenshots/travel.png)
 
 ## Also in it
+- **Dismiss a card**: right-click it, and it stays away until the problem is fixed.
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
 - **Mongoose Bite and Counterattack**: their painted icons show while you can press them, in combat too (Procs page, sound optional).
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for; with nothing to do it swaps between Cheetah and your aspect, and in combat it casts your aspect.
