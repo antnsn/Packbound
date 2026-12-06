@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.
 - **Cheetah or the Pack near enemies** (page Aspects, both off by default): **When you target an enemy** can warn you or turn the aspect off; **When a fight starts** can warn you. The game doesn't let addons turn off a buff in combat, so a fight only gets a warning; your buff key then casts your aspect. Asked for on CurseForge.
 - **The nearest ammo vendor on your bags**: while your bags are open, a card on top of them names the nearest ammo vendor; a click sets the waypoint, like `/pack ammo`. EllesmereUI's bags or the game's own (page Pet & ammo).
 - **The buff key swaps aspects**: with nothing else to cast, a press goes from Cheetah or the Pack to your aspect, and from your aspect to Cheetah (or the Pack, page Aspects). In combat it casts your aspect, so a fight that catches you in Cheetah is one press from Hawk (or Monkey, if you picked it). From LibBound 59.
