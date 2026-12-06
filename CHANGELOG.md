@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.
 - **Cheetah or the Pack near enemies** (page Aspects, both off by default): **When you target an enemy** can warn you or turn the aspect off; **When a fight starts** can warn you. The game doesn't let addons turn off a buff in combat, so a fight only gets a warning; your buff key then casts your aspect. Asked for on CurseForge.
