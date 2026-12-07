@@ -17,7 +17,7 @@ Put every card exactly where you want it, at the size you want, and open Packbou
 - Drag a card to move it. Cards snap to a grid around the center of your screen. Hold **Shift** while dragging to place a card freely.
 - Scroll the **mouse wheel** over a card to make it bigger or smaller (50% to 250%).
 - While unlocked, a small bar at the top of the screen sets the grid size (**-** and **+**, or the mouse wheel; hold Shift for 1 pixel steps), turns **Snap** on or off, and has a **Lock** button.
-- **Reset positions** puts every card back in its default place and size.
+- **Reset positions** puts every card back in its default place and size. It asks for a second click first, so a stray click changes nothing.
 
 ### Minimap button and addon menu
 
@@ -27,7 +27,13 @@ Put every card exactly where you want it, at the size you want, and open Packbou
 | Shift-click or middle-click | Unlocks the frames (and locks them again). |
 | Drag | Moves the button around the minimap. |
 
-Minimap addons such as EllesmereUI, SexyMap, ElvUI, MinimapButtonBag and broker bars collect the button like any other. Where the game has an addon menu (the puzzle-piece button), Packbound is listed there too, with the same clicks. The game's **Settings > AddOns** list also has a Packbound entry with an **Open options** button.
+Minimap addons such as EllesmereUI, SexyMap, ElvUI, MinimapButtonBag and broker bars collect the button like any other. Where the game has an addon menu (the puzzle-piece button), Packbound is listed there too, with the same clicks. The game's **Settings > AddOns** list also has a Packbound entry with an **Open options** button. The button joins the minimap only after you log in, so EllesmereUI's button collector keeps its place even when this is the only other addon with a button.
+
+### Options window and cards
+
+- A choice with a few short values shows them all side by side: click one to pick it. A longer list opens as a dropdown. Right-click steps back, the mouse wheel steps through.
+- A slider shows its range next to its name. Click the number to type a value.
+- Cards that ask you to do something have a bright edge and title; timers that only count down are quieter, and turn bright when they run out.
 
 ## How to use it
 
