@@ -82,6 +82,12 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.4.1
+
+- **Options look clearer.** A choice with a few short values shows them side by side, a longer list opens as a dropdown. Sliders show their range, and a click on the number lets you type one. **Reset positions** asks for a second click. From LibBound 63-64.
+- **Cards that need a click stand out; timers are quieter.** From LibBound 63.
+- The minimap button no longer takes the place of EllesmereUI's minimap button collector. From LibBound 65.
+
 ### 0.4.0
 
 - **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.
