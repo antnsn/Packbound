@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Cheetah or the Pack off when you mount or swim** (Aspects page, both off by default): the aspect goes the moment you mount or start swimming, out of combat. The Aspects page section is now called **Cheetah or the Pack**.
+
 ## 0.4.2
 
 - **No reminders while you're dead.** Cards stay hidden while you're dead or running back as a spirit, and come back once you're alive. From LibBound 67.

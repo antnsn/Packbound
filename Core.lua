@@ -50,7 +50,7 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 		amPoint = { "CENTER", "UIParent", "CENTER", 250, 200 },
 		aspect = true, aspectChoice = "Hawk",
 		aspectSwap = true, travelChoice = "Cheetah", -- the buff key swaps travel and fighting aspect (Aspect.lua)
-		travelTarget = "Off", travelCombat = "Off", -- Cheetah/Pack when you target an enemy: Off/Warn/Remove; when a fight starts: Off/Warn
+		travelTarget = "Off", travelCombat = "Off", travelMount = false, travelSwim = false, -- Cheetah/Pack when you target an enemy: Off/Warn/Remove; when a fight starts: Off/Warn; off when you mount or swim
 		asPoint = { "CENTER", "UIParent", "CENTER", -250, 140 },
 		trueshot = true, trueshotMinutes = 1, trueshotSound = false, trueshotIcon = true, trueshotKeep = true,
 		taPoint = { "CENTER", "UIParent", "CENTER", 250, 140 },

@@ -42,12 +42,13 @@ With nothing else to cast, the [buff key](buff-key.html) swaps aspects for you:
 - **In combat**, a press always casts your aspect, never Cheetah. Pressing it when the aspect is already up does nothing, so you can't turn it off by mistake.
 - Survival hunters who fight in Monkey: set **Aspect to cast** to Monkey, and the swap and the combat press use Monkey.
 
-### Cheetah or the Pack near enemies
+### Cheetah or the Pack
 
 Cheetah and the Pack daze you when something hits you. Packbound can catch you before that (both off by default):
 
 - **When you target an enemy**: *Warn* shows "Aspect of the Cheetah is still up" in the middle of the screen, with the raid warning sound. *Remove* turns the aspect off and says so in chat. Only out of combat, and only for an enemy you can attack that is alive. Tab-targeting through a pack gives one warning, not one per target.
 - **When a fight starts**: *Warn* gives the same warning as the fight begins, if Cheetah or the Pack was up just before. Press your [buff key](buff-key.html) to cast your aspect.
+- **Turn off when you mount** and **Turn off when you swim**: the aspect goes the moment you mount or start swimming, and chat says so. Out of combat only, never on a flight path. Both off by default.
 
 ## How to use it
 
@@ -81,6 +82,8 @@ Section **Cheetah or the Pack near enemies**:
 | --- | --- | --- |
 | When you target an enemy | Off | Off, Warn or Remove (turns the aspect off). Out of combat only. |
 | When a fight starts | Off | Off or Warn. |
+| Turn off when you mount | Off | Cheetah or the Pack goes when you mount (out of combat). |
+| Turn off when you swim | Off | Cheetah or the Pack goes when you start swimming (out of combat). |
 
 Section **Trueshot Aura**:
 

@@ -28,7 +28,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **Ammo**: a card when your arrows or bullets run low (with a bow, gun or crossbow equipped).
 - **Nearest ammo vendor**: the ammo card names the closest vendor on your side who sells your kind of ammo. Click it, or type `/pack ammo`, for a waypoint. Packbound knows the ammo vendors all over the world (no other addon needed) and corrects its list with every one you open. It also sits on top of your open bags (EllesmereUI or the game's own).
 - **Aspect**: a card when no aspect is up. Click to cast yours (Hawk, Monkey or Wild). Cheetah and Pack count as travelling.
-- **Cheetah near enemies** (optional): a warning when you target an enemy or a fight starts in Cheetah or the Pack, or have Packbound turn the aspect off when you target an enemy (out of combat only: the game blocks it in a fight).
+- **Cheetah near enemies** (optional): a warning when you target an enemy or a fight starts in Cheetah or the Pack, or have Packbound turn the aspect off when you target an enemy, mount or start swimming (out of combat only: the game blocks it in a fight).
 - **Trueshot Aura** as a timer once you have learned it.
 
 ![The ammo card](https://antnsn.github.io/Packbound/screenshots/frames/ampoint.png)

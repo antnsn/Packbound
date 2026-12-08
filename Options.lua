@@ -71,7 +71,7 @@ local function AspectPage(UI)
 		function() return ns.db.travelChoice end,
 		function(v) ns.db.travelChoice = v end,
 		function() local s = ns.TravelAspectSpell() return s and ("Now: " .. s) or "No travel aspect learned yet (Cheetah at level 20)." end)) + 10)
-	p:Add(UI.Section(p, p.y, "Cheetah or the Pack near enemies") + 2)
+	p:Add(UI.Section(p, p.y, "Cheetah or the Pack") + 2)
 	p:Add(select(2, UI.Cycle(p, p.y, "When you target an enemy", ns.TRAVEL_TARGET_CHOICES,
 		function() return ns.db.travelTarget end,
 		function(v) ns.db.travelTarget = v end,
@@ -84,8 +84,11 @@ local function AspectPage(UI)
 	p:Add(select(2, UI.Cycle(p, p.y, "When a fight starts", ns.TRAVEL_COMBAT_CHOICES,
 		function() return ns.db.travelCombat end,
 		function(v) ns.db.travelCombat = v end,
-		function() return ns.db.travelCombat == "Warn" and "A warning on screen; the buff key casts your aspect." or "Nothing happens." end)) + 6)
-	p:Add(UI.Note(p, p.y, "In combat addons can't see or turn off buffs, so a fight gets one warning as it starts.") + 10)
+		function() return ns.db.travelCombat == "Warn" and "One warning as it starts; the buff key casts your aspect." or "Nothing happens." end)) + 6)
+	local half = math.floor(W / 2)
+	UI.DBToggle(p, 0, p.y, half, "travelMount", "Turn off when you mount")
+	UI.DBToggle(p, half, p.y, half, "travelSwim", "Turn off when you swim")
+	p:Add(42)
 	p:Add(UI.Section(p, p.y, "Trueshot Aura") + 2)
 	local third = math.floor(W / 3)
 	UI.DBToggle(p, 0, p.y, third, "trueshot", "Show")
