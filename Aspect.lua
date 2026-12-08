@@ -1,6 +1,7 @@
 -- The aspect card: no aspect up out of combat → click casts the chosen one (Hawk by default).
 -- Cheetah and Pack count as travelling and don't nag; the buff key swaps between them and the chosen one.
--- Optional: warn (or remove it) when you target an enemy or a fight starts in Cheetah or the Pack. Trueshot Aura (trained on Forever) as a buff timer when known.
+-- Optional: warn (or remove it) when you target an enemy or a fight starts in Cheetah or the Pack;
+-- remove it when you mount or start swimming. Trueshot Aura (trained on Forever) as a buff timer when known.
 local _, ns = ...
 if ns.disabled then return end
 local D = ns.DATA
@@ -157,15 +158,36 @@ function ns.TravelTargetCheck()
 	end
 end
 
+-- Off when you mount or start swimming (out of combat; both off by default). Swimming has no event:
+-- a light ticker looks while a travel aspect was last seen up.
+local function OnTaxi() local ok, t = pcall(UnitOnTaxi, "player") return ok and not ns.IsSecret(t) and t end
+local function CancelFor(why)
+	if InCombatLockdown() or OnTaxi() then return end
+	local name = TravelUp()
+	if name and Cancel(name) then ns.Print(name .. " removed: " .. why .. ".") end
+end
+local wasSwimming = false
+C_Timer.NewTicker(0.5, function()
+	if not ns.db or not ns.db.travelSwim or not lastTravel then wasSwimming = false return end
+	local ok, sw = pcall(IsSwimming)
+	sw = ok and not ns.IsSecret(sw) and sw and true or false
+	if sw and not wasSwimming then CancelFor("you started swimming") end
+	wasSwimming = sw
+end)
+
 do
 	local f = CreateFrame("Frame")
+	f:RegisterEvent("PLAYER_MOUNT_DISPLAY_CHANGED")
 	f:RegisterEvent("PLAYER_TARGET_CHANGED")
 	f:RegisterEvent("PLAYER_REGEN_DISABLED")
 	f:RegisterEvent("PLAYER_ENTERING_WORLD")
 	f:RegisterEvent("PLAYER_REGEN_ENABLED")
 	f:RegisterUnitEvent("UNIT_AURA", "player")
 	f:SetScript("OnEvent", function(_, e)
-		if e == "UNIT_AURA" or e == "PLAYER_ENTERING_WORLD" or e == "PLAYER_REGEN_ENABLED" then
+		if e == "PLAYER_MOUNT_DISPLAY_CHANGED" then
+			local ok, m = pcall(IsMounted)
+			if ns.db.travelMount and ok and not ns.IsSecret(m) and m then CancelFor("you mounted") end
+		elseif e == "UNIT_AURA" or e == "PLAYER_ENTERING_WORLD" or e == "PLAYER_REGEN_ENABLED" then
 			local name, ok = TravelUp()
 			if ok then lastTravel = name end
 		elseif e == "PLAYER_TARGET_CHANGED" then
