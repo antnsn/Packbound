@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.3
 
 - **Cheetah or the Pack off when you mount or swim** (Aspects page, both off by default): the aspect goes the moment you mount or start swimming, out of combat. The Aspects page section is now called **Cheetah or the Pack**.
 
