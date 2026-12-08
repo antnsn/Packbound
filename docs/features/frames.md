@@ -18,6 +18,7 @@ Put every card exactly where you want it, at the size you want, and open Packbou
 - Scroll the **mouse wheel** over a card to make it bigger or smaller (50% to 250%).
 - While unlocked, a small bar at the top of the screen sets the grid size (**-** and **+**, or the mouse wheel; hold Shift for 1 pixel steps), turns **Snap** on or off, and has a **Lock** button.
 - **Reset positions** puts every card back in its default place and size. It asks for a second click first, so a stray click changes nothing.
+- While you're dead or a ghost, every card stays hidden; they come back once you're alive.
 
 ### Minimap button and addon menu
 
