@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.4
 
 - **Cheetah or the Pack off when a fight starts** (Aspects page, **When a fight starts** → *Remove*): the aspect goes as the fight begins, before the game locks buffs. If the game already blocks it, you get the warning instead. Asked for on CurseForge.
 
