@@ -1,5 +1,5 @@
---@moods: off warn remove friendly dead hawk combat combatoff secret
--- Cheetah or the Pack when you target an enemy (warn or remove) or when a fight starts (warn)
+--@moods: off warn remove friendly dead hawk combat combatoff secret combatremove combatblocked
+-- Cheetah or the Pack when you target an enemy or when a fight starts (warn or remove)
 local T = dofile(wb.dir .. "/tests/_hunter.lua")
 local m = wb.mood
 T.hunter({ 13165, 13163, 5118, 13159 })
@@ -11,6 +11,7 @@ if m == "off" then db.travelTarget, db.travelCombat = "Off", "Off" end
 if m == "combatoff" then db.travelCombat = "Off" end
 if m == "remove" then db.travelTarget = "Remove" end
 if m == "secret" then db.travelTarget = "Remove" end
+if m == "combatremove" or m == "combatblocked" then db.travelCombat = "Remove" end
 wb.login({ saved = { PackboundDB = db } })
 rawset(wb.G, "CancelUnitBuff", function(unit, i)
 	if s.inCombat then error("blocked in combat") end
@@ -24,7 +25,17 @@ local function warnings()
 	return n
 end
 
-if m == "combat" or m == "combatoff" or m == "secret" then
+if m == "combatremove" then
+	-- the client runs PLAYER_REGEN_DISABLED before combat lockdown begins
+	wb.fire("PLAYER_REGEN_DISABLED")
+	wb.advance(1)
+	wb.expect("a fight starts in Cheetah: it is cancelled", cancelled, "Aspect of the Cheetah")
+	wb.check(wb.printed("Aspect of the Cheetah removed: a fight started"), "says so in chat")
+	wb.expect("no warning when it went", warnings(), 0)
+	return
+end
+
+if m == "combat" or m == "combatoff" or m == "secret" or m == "combatblocked" then
 	s.secret = true
 	wb.combat(true)
 	wb.advance(1)
@@ -34,6 +45,7 @@ if m == "combat" or m == "combatoff" or m == "secret" then
 		wb.expect("a fight in Cheetah: one warning", warnings(), 1)
 		wb.check(wb.printed("Aspect of the Cheetah is still up"), "it names the aspect")
 	end
+	if m == "combatblocked" then wb.expect("already locked: nothing cancelled", cancelled, nil) end
 	if m == "secret" then
 		s.target = { name = "Kobold", guid = "Creature-0-0-0-0-6-1", enemy = true }
 		wb.fire("PLAYER_TARGET_CHANGED")

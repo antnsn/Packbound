@@ -84,7 +84,12 @@ local function AspectPage(UI)
 	p:Add(select(2, UI.Cycle(p, p.y, "When a fight starts", ns.TRAVEL_COMBAT_CHOICES,
 		function() return ns.db.travelCombat end,
 		function(v) ns.db.travelCombat = v end,
-		function() return ns.db.travelCombat == "Warn" and "One warning as it starts; the buff key casts your aspect." or "Nothing happens." end)) + 6)
+		function()
+			local v = ns.db.travelCombat
+			if v == "Warn" then return "One warning as it starts; the buff key casts your aspect." end
+			if v == "Remove" then return "Turns the aspect off as the fight starts; a warning if the game blocks it." end
+			return "Nothing happens."
+		end)) + 6)
 	local half = math.floor(W / 2)
 	UI.DBToggle(p, 0, p.y, half, "travelMount", "Turn off when you mount")
 	UI.DBToggle(p, half, p.y, half, "travelSwim", "Turn off when you swim")

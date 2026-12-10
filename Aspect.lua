@@ -95,11 +95,12 @@ function M:Init()
 	M:Update()
 end
 
--- Cheetah or the Pack when you target an enemy or a fight starts: a warning, or (target, out of combat)
--- the aspect is cancelled. The game blocks CancelUnitBuff in combat, and hides buffs there, so a fight
--- is judged by what was up just before it, and then only warns (the buff key casts your aspect).
+-- Cheetah or the Pack when you target an enemy or a fight starts: a warning, or the aspect is cancelled.
+-- The game blocks CancelUnitBuff in combat and hides buffs there, so a fight is judged by what was up
+-- just before it. Combat lockdown begins only after PLAYER_REGEN_DISABLED has run, so Remove tries
+-- there; when the game already blocks it, it warns instead (the buff key casts your aspect).
 ns.TRAVEL_TARGET_CHOICES = { "Off", "Warn", "Remove" }
-ns.TRAVEL_COMBAT_CHOICES = { "Off", "Warn" }
+ns.TRAVEL_COMBAT_CHOICES = { "Off", "Warn", "Remove" }
 local TRAVEL = { "Cheetah", "Pack" }
 local lastTravel, lastWarn = nil, 0
 
@@ -192,8 +193,14 @@ do
 			if ok then lastTravel = name end
 		elseif e == "PLAYER_TARGET_CHANGED" then
 			ns.TravelTargetCheck()
-		elseif ns.db.travelCombat == "Warn" and lastTravel then
-			Warn(lastTravel) -- PLAYER_REGEN_DISABLED: what was up just before the fight
+		elseif lastTravel and (ns.db.travelCombat == "Warn" or ns.db.travelCombat == "Remove") then
+			-- PLAYER_REGEN_DISABLED: what was up just before the fight
+			if ns.db.travelCombat == "Remove" and not OnTaxi() and Cancel(lastTravel) then
+				ns.Print(lastTravel .. " removed: a fight started.")
+				lastTravel = nil
+			else
+				Warn(lastTravel)
+			end
 		end
 	end)
 end
