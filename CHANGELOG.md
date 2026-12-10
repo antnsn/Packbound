@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Cheetah or the Pack off when a fight starts** (Aspects page, **When a fight starts** → *Remove*): the aspect goes as the fight begins, before the game locks buffs. If the game already blocks it, you get the warning instead. Asked for on CurseForge.
+
 ## 0.4.3
 
 - **Cheetah or the Pack off when you mount or swim** (Aspects page, both off by default): the aspect goes the moment you mount or start swimming, out of combat. The Aspects page section is now called **Cheetah or the Pack**.
