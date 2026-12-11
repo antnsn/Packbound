@@ -110,6 +110,7 @@ function M:Init()
 	end)
 	btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	ns.MakeMovable(btn, "pmPoint")
+	LibStub("LibBound-1.0").RightClickDismiss(ns, btn, btn) -- left-click feeds, right-click hides (LibBound 77)
 	ns.ApplyPoint(btn, "pmPoint")
 	local f = CreateFrame("Frame")
 	for _, e in ipairs({ "UNIT_PET", "PET_UI_UPDATE", "PLAYER_REGEN_ENABLED", "UNIT_HAPPINESS",
