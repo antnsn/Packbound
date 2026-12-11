@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Your stings and Hunter's Mark on the target, with timers** (**DoTs** page): a bar per debuff, or a timeline across or up where each icon slides toward now. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
+
 ## 0.4.5
 
 - **Right-click the pet mood button to minimize it** into a small dock shared by all Bound addons; a left-click still feeds. Click the dock for the list, click a name to bring it back, drag it to move it, right-click it to open upward or downward. From LibBound 77-80.
