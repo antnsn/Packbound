@@ -20,3 +20,4 @@ Packbound does a few small hunter jobs for you. Each page below covers one of th
 - [Explanations in tooltips](explanations.html): what a card or button is for, when you hover over it.
 - [Frames and the minimap button](frames.html): moving and resizing every frame, the grid, and the minimap button.
 - [Skins](skins.html): Wild, classic Blizzard or flat, to match the rest of your UI.
+- [DoT timers](dots.html): your stings and Hunter's Mark on the target with the time left, as bars or a timeline.

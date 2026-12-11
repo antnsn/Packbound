@@ -27,4 +27,5 @@ Aspect.lua
 Travel.lua
 PetWindow.lua
 Procs.lua
+Dots.lua
 Options.lua
