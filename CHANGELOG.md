@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.5
 
 - **Right-click the pet mood button to minimize it** into a small dock shared by all Bound addons; a left-click still feeds. Click the dock for the list, click a name to bring it back, drag it to move it, right-click it to open upward or downward. From LibBound 77-80.
 

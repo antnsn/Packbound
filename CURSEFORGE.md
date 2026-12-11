@@ -82,6 +82,10 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.4.5
+
+- **Right-click the pet mood button to minimize it** into a small dock shared by all Bound addons; a left-click still feeds. Click the dock for the list, click a name to bring it back, drag it to move it, right-click it to open upward or downward. From LibBound 77-80.
+
 ### 0.4.4
 
 - **Cheetah or the Pack off when a fight starts** (Aspects page, **When a fight starts** → *Remove*): the aspect goes as the fight begins, before the game locks buffs. If the game already blocks it, you get the warning instead. Asked for on CurseForge.
