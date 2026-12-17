@@ -80,7 +80,7 @@ Bound.InstallSkin(ns, {
 	skins = { wild = wild },
 	order = { "wild", "blizzard", "flat" },
 	default = "wild",
-	about = { wild = "Dark leather, a warm amber edge and claw marks in the corners." },
+	about = { wild = "Dark leather, a warm amber edge, claw-marked corners." },
 })
 Bound.InstallBuffTimers(ns)
 Bound.InstallMinimap(ns)
