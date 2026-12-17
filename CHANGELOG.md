@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-- **Your stings and Hunter's Mark on the target, with timers** (**DoTs** page): a bar per debuff, or a timeline across or up where each icon slides toward now. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
+- **Your stings and Hunter's Mark on the target, with timers** (**DoTs** page): a bar per debuff. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
+- **A shorter Procs page.** **Painted** and **Sound** sit side by side under each ability, with what they do said once below. From LibBound 93.
+- **Every mob you DoT, in a frame of its own.** Like DoTimer: a block per mob with a timer per DoT, your target framed, and a mob's raid mark and "focus" next to its name. Where Forever hides which mob is which (dungeons), it follows mobs by their nameplates: turn on enemy nameplates (V). `/pack dots` says for each DoT cast whether it was listed and why. Move it with the other frames; turn it off on the **DoTs** page. From LibBound 92-93.
+- **A right-click doesn't minimize the DoT frames** unless you turn on **Can be minimized** on the **DoTs** page (off by default). From LibBound 93.
+- **A tidier DoTs page.** The switch per debuff sits two to a row, only for debuffs you know. From LibBound 93.
+- **Options pages fit.** The Camp page's Enchanted Lute switch fits on one line, and the wild skin's description is no longer cut off on the **Skin** page. From LibBound 93.
 
 ## 0.4.5
 

@@ -41,7 +41,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 ![The travel panel beside the game menu](https://antnsn.github.io/Packbound/screenshots/travel.png)
 
 ## Also in it
-- **DoT timers** (DoTs page): your stings and Hunter's Mark on the target as bars or a timeline, drawn by the game so they keep running in dungeons.
+- **DoT timers** (DoTs page): your stings and Hunter's Mark on the target as bars, drawn by the game so they keep running in dungeons, and every mob you DoT in a frame of its own with a timer per DoT, your target framed.
 - **Dismiss a card**: right-click it, and it stays away until the problem is fixed.
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
 - **Mongoose Bite and Counterattack**: their painted icons show while you can press them, in combat too (Procs page, sound optional).
