@@ -8,6 +8,9 @@ local function PetPage(UI)
 	local W = UI.CONTENT_W
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "pet", "Watch my pet",
 		"Call it when it isn't out, revive it when it died, feed it when it's hungry. Click the card.")) + 6)
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "petBuffKey", "The buff key looks after my pet",
+		"Off: the key skips the pet card and goes on to your aspect. The card stays, to click.",
+		function() ns.Refresh() end)) + 6)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "petContent", "Feed it when it's only content too",
 		"A happy pet does the most damage.")) + 6)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "petMood", "Show my pet's mood",
