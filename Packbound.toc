@@ -28,4 +28,5 @@ Travel.lua
 PetWindow.lua
 Procs.lua
 Dots.lua
+Stats.lua
 Options.lua
