@@ -37,7 +37,7 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 	media = "Interface\\AddOns\\Packbound\\Media\\",
 	defaults = {
 		skin = "wild",
-		pet = true, petContent = false, petDied = {}, -- character -> true while the pet is dead -- warn when the pet is only content, not just unhappy
+		pet = true, petBuffKey = true, petContent = false, petDied = {}, -- character -> true while the pet is dead -- warn when the pet is only content, not just unhappy
 		ptPoint = { "CENTER", "UIParent", "CENTER", -250, 200 },
 		petMood = true, pmSize = 32, -- the wolf mood icon (PetMood.lua)
 		pmPoint = { "CENTER", "UIParent", "CENTER", -400, 200 },

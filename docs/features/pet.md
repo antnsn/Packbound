@@ -44,7 +44,7 @@ While your pet is out, a small portrait shows how it feels: **happy**, **content
 1. Leave **Watch my pet** on (it is on by default).
 2. When the card shows, click it, out of combat.
 
-You can also put the click on a key: see [Buff key](buff-key.html).
+You can also put the click on a key: see [Buff key](buff-key.html). Travelling or fighting without your pet? Turn **The buff key looks after my pet** off, and the key leaves the card alone.
 
 ## Settings
 
@@ -55,6 +55,7 @@ In `/pack`, page **Pet & ammo**:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Watch my pet | On | The pet card: call it, revive it, feed it. |
+| The buff key looks after my pet | On | The [buff key](buff-key.html) calls, revives or feeds your pet before anything else. Off: the key skips the pet card and goes on to your aspect; the card still shows, and a click still works. |
 | Feed it when it's only content too | Off | Also shows the hungry card when your pet is content, not only when it is unhappy. A happy pet does the most damage. |
 | Show my pet's mood | On | The mood portrait. |
 | Mood icon size | 32 px | 20 to 64 px. |

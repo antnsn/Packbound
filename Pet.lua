@@ -1,6 +1,8 @@
 -- The pet card: no pet out → call it; pet dead → revive it; pet hungry → feed it a food from the
 -- bags it can eat (or say there is none). One card, one click (out of combat). Quiet in combat
 -- and while mounted. Nothing before Call Pet is learned.
+-- "The buff key looks after my pet" off (petBuffKey): the card stays, to click, but the shared buff
+-- key passes it by and goes on to the next card or the aspect swap.
 local _, ns = ...
 if ns.disabled then return end
 local D = ns.DATA
@@ -78,7 +80,21 @@ end
 
 local M = {}
 ns.modules[#ns.modules + 1] = M
-local card, overlay
+local card, overlay, slot
+
+-- The buff key casts what the first shown overlay in ns.overlays would (LibBound BuffKey.lua): the
+-- pet card's overlay is in that list only while the key may use it, at the place it was made at.
+local function OnBuffKey(on)
+	local list = ns.overlays
+	if not (list and overlay) then return end
+	for i, o in ipairs(list) do
+		if o == overlay then
+			if not on then table.remove(list, i) end
+			return
+		end
+	end
+	if on then table.insert(list, math.min(slot or 1, #list + 1), overlay) end
+end
 
 local TEXT = {
 	call = { "Call your pet", "Missing: click to call it", "callPet" },
@@ -90,6 +106,7 @@ local TEXT = {
 function M:Update()
 	if not card then return end
 	ns.TrackPet()
+	OnBuffKey(ns.db.petBuffKey ~= false)
 	if ns.unlocked then
 		card:SetTitle("Your pet"); card:SetStatus("Click to call it"); card:Show(); card:Glow(false)
 		if not InCombatLockdown() then overlay:Sync(nil) end
@@ -133,6 +150,7 @@ function M:Init()
 	ns.MakeMovable(card, "ptPoint")
 	ns.ApplyPoint(card, "ptPoint")
 	overlay = ns.CastOverlay(card)
+	for i, o in ipairs(ns.overlays or {}) do if o == overlay then slot = i end end
 	local f = CreateFrame("Frame")
 	for _, e in ipairs({ "UNIT_PET", "PET_UI_UPDATE", "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "SPELLS_CHANGED",
 		"BAG_UPDATE_DELAYED", "PLAYER_MOUNT_DISPLAY_CHANGED", "PLAYER_ENTERING_WORLD", "UNIT_HAPPINESS" }) do
