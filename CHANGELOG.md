@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - **A second proc right after the first shows at once.** When your target dodges again while Mongoose Bite still cools down (or you parry again while Counterattack does), the icon used to stay hidden until the cooldown was over, so it came late or not at all. Now it shows grey with the cooldown sweeping over it, and lights up (with the sound, if on) when you can press it. From LibBound 96.
 - **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (ranged hit, Agility, ranged crit, ranged attack power, Intellect). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/pack stats`, turns the whole panel off. From LibBound 94.
