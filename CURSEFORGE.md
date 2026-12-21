@@ -44,7 +44,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **DoT timers** (DoTs page): your stings and Hunter's Mark on the target as bars, drawn by the game so they keep running in dungeons, and every mob you DoT in a frame of its own with a timer per DoT, your target framed.
 - **Dismiss a card**: right-click it, and it stays away until the problem is fixed.
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
-- **Mongoose Bite and Counterattack**: their painted icons show while you can press them, in combat too (Procs page, sound optional).
+- **Mongoose Bite and Counterattack**: their painted icons show while you can press them, in combat too; one that procs again while it still cools down shows grey with the cooldown sweeping over it (Procs page, sound optional).
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for; with nothing to do it swaps between Cheetah and your aspect, and in combat it casts your aspect. It can leave the pet card alone (page Pet & ammo), for when you travel without your pet.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
@@ -84,6 +84,18 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.5.0
+
+- **A second proc right after the first shows at once.** When your target dodges again while Mongoose Bite still cools down (or you parry again while Counterattack does), the icon used to stay hidden until the cooldown was over, so it came late or not at all. Now it shows grey with the cooldown sweeping over it, and lights up (with the sound, if on) when you can press it. From LibBound 96.
+- **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (ranged hit, Agility, ranged crit, ranged attack power, Intellect). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/pack stats`, turns the whole panel off. From LibBound 94.
+- **The buff key can leave your pet alone** (**Pet & ammo** page, **The buff key looks after my pet**, on by default). Off: the key skips the pet card and goes on to your aspect, for travelling or fighting without a pet. The card still shows, and a click still calls, revives or feeds. Asked for on CurseForge.
+- **Your stings and Hunter's Mark on the target, with timers** (**DoTs** page): a bar per debuff. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
+- **A shorter Procs page.** **Painted** and **Sound** sit side by side under each ability, with what they do said once below. From LibBound 93.
+- **Every mob you DoT, in a frame of its own.** Like DoTimer: a block per mob with a timer per DoT, your target framed, and a mob's raid mark and "focus" next to its name. Where Forever hides which mob is which (dungeons), it follows mobs by their nameplates: turn on enemy nameplates (V). `/pack dots` says for each DoT cast whether it was listed and why. Move it with the other frames; turn it off on the **DoTs** page. From LibBound 92-93.
+- **A right-click doesn't minimize the DoT frames** unless you turn on **Can be minimized** on the **DoTs** page (off by default). From LibBound 93.
+- **A tidier DoTs page.** The switch per debuff sits two to a row, only for debuffs you know. From LibBound 93.
+- **Options pages fit.** The Camp page's Enchanted Lute switch fits on one line, and the wild skin's description is no longer cut off on the **Skin** page. From LibBound 93.
+
 ### 0.4.5
 
 - **Right-click the pet mood button to minimize it** into a small dock shared by all Bound addons; a left-click still feeds. Click the dock for the list, click a name to bring it back, drag it to move it, right-click it to open upward or downward. From LibBound 77-80.
