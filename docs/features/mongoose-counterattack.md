@@ -16,7 +16,8 @@ Two hunter melee attacks only work for a few seconds: **Mongoose Bite** after yo
 - **Mongoose Bite, painted** (on by default): an axe striking through red streaks, light running to its edge, its gem glowing. Untick **Painted Mongoose Bite** for the game's icon.
 - **Counterattack, painted** (on by default): crossed daggers on a burst of fire, light running up the blade. Untick **Painted Counterattack** for the game's icon.
 - **Dimmed blue** while it is up but your mana is short.
-- Nothing while it is on cooldown after you used it, or before you have learned it.
+- **Grey, with the cooldown sweeping over it**, when it procs again while it still cools down after you used it. It lights up when you can press it.
+- Nothing before you have learned it.
 
 Forever hides your buffs from addons in combat, but not whether a spell can be used: Packbound asks the game the same way your action bars do.
 {: .note }
