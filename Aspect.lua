@@ -1,4 +1,5 @@
--- The aspect card: no aspect up out of combat → click casts the chosen one (Hawk by default).
+-- The aspect card: no aspect up out of combat → click casts the chosen one (Hawk by default; Monkey,
+-- Beast or Wild as options).
 -- Cheetah and Pack count as travelling and don't nag; the buff key swaps between them and the chosen one.
 -- Optional: warn (or remove it) when you target an enemy or a fight starts in Cheetah or the Pack;
 -- remove it when you mount or start swimming. Trueshot Aura (trained on Forever) as a buff timer when known.
@@ -6,18 +7,28 @@ local _, ns = ...
 if ns.disabled then return end
 local D = ns.DATA
 
-ns.ASPECT_CHOICES = { "Hawk", "Monkey", "Wild" }
+-- Every fighting aspect. Cheetah and Pack are not choices: they are the travel side of the swap, the
+-- combat key would cast them (daze), and the "near enemies" warnings would fire on your own choice.
+ns.ASPECT_CHOICES = { "Hawk", "Monkey", "Beast", "Wild" }
 
-local function Known(id)
+local function KnownId(id)
 	local ok, k = pcall(IsPlayerSpell, id)
 	return ok and not ns.IsSecret(k) and k and true or false
+end
+-- an aspect by key: learned when its spell or any further rank of it is known
+local function Known(key)
+	local id = D.aspects[key]
+	if not id then return false end
+	if KnownId(id) then return true end
+	for _, r in ipairs(D.aspectRanks[key] or {}) do if KnownId(r) then return true end end
+	return false
 end
 local function AspectName(key) return ns.SpellName(D.aspects[key]) or ("Aspect of the " .. key) end
 
 -- the aspect to cast: the chosen one when known, else Hawk, else Monkey; nil when none is known
 function ns.AspectSpell()
 	for _, k in ipairs({ ns.db.aspectChoice, "Hawk", "Monkey" }) do
-		if D.aspects[k] and Known(D.aspects[k]) then return AspectName(k) end
+		if Known(k) then return AspectName(k) end
 	end
 	return nil
 end
@@ -27,7 +38,7 @@ end
 ns.TRAVEL_CHOICES = { "Cheetah", "Pack" }
 local function TravelSpell()
 	for _, k in ipairs({ ns.db.travelChoice, "Cheetah" }) do
-		if D.aspects[k] and Known(D.aspects[k]) then return AspectName(k) end
+		if Known(k) then return AspectName(k) end
 	end
 	return nil
 end

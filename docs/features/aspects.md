@@ -22,7 +22,7 @@ An aspect is a hunter stance: Aspect of the Hawk gives ranged attack power, Monk
 - Any aspect counts as up: Hawk, Monkey, Wild, the Beast, the Cheetah and the Pack. So Cheetah and Pack count as travelling, and the card leaves you alone.
 - It shows nothing until you have learned an aspect it can cast.
 
-**Which aspect it casts:** the one you pick under **Aspect to cast**. If you haven't learned that one yet, it casts Hawk, and without Hawk, Monkey.
+**Which aspect it casts:** the one you pick under **Aspect to cast**. Hawk, Monkey, Beast (level 30) or Wild (level 46). If you haven't learned that one yet, it casts Hawk, and without Hawk, Monkey. Cheetah and the Pack are not on the list: they are for travel, and have their own setting below.
 
 ### Trueshot Aura
 
@@ -40,7 +40,7 @@ With nothing else to cast, the [buff key](buff-key.html) swaps aspects for you:
 - In **Cheetah or the Pack**, a press casts your aspect (the one under **Aspect to cast**).
 - In **any other aspect**, a press casts your travel aspect: Cheetah, or the Pack if you picked it and have learned it.
 - **In combat**, a press always casts your aspect, never Cheetah. Pressing it when the aspect is already up does nothing, so you can't turn it off by mistake.
-- Survival hunters who fight in Monkey: set **Aspect to cast** to Monkey, and the swap and the combat press use Monkey.
+- Survival hunters who fight in Monkey: set **Aspect to cast** to Monkey, and the swap and the combat press use Monkey. The same goes for Beast and Wild.
 
 ### Cheetah or the Pack
 
@@ -53,7 +53,7 @@ Cheetah and the Pack daze you when something hits you. Packbound can catch you b
 ## How to use it
 
 1. Type `/pack` and open the **Aspects** page.
-2. Click **Aspect to cast** to step through Hawk, Monkey and Wild (right-click goes back). The line under it says what you get now.
+2. Click **Aspect to cast** to step through Hawk, Monkey, Beast and Wild (right-click goes back). The line under it says what you get now.
 3. When a card shows, click it, out of combat.
 
 Both cards can also go on a key: see [Buff key](buff-key.html).
@@ -67,7 +67,7 @@ In `/pack`, page **Aspects**:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Warn when no aspect is up | On | The aspect card. |
-| Aspect to cast | Hawk | Hawk, Monkey or Wild. The line under it says "Now: ..." or "No aspect learned yet (Hawk at level 10)." |
+| Aspect to cast | Hawk | Hawk, Monkey, Beast or Wild. The line under it says "Now: ..." or "No aspect learned yet (Hawk at level 10)." |
 
 Section **Swap with the buff key**:
 

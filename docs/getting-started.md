@@ -35,7 +35,7 @@ The options window has one page per feature on the left: **Pet & ammo**, **Aspec
 
 ## 3. Pick your aspect
 
-On the **Aspects** page, **Aspect to cast** sets the aspect the aspect card casts: Hawk (the default), Monkey or Wild. The line under it says which aspect you get now. If the one you picked isn't learned yet, Packbound falls back to Hawk, then Monkey.
+On the **Aspects** page, **Aspect to cast** sets the aspect the aspect card casts: Hawk (the default), Monkey, Beast or Wild. The line under it says which aspect you get now. If the one you picked isn't learned yet, Packbound falls back to Hawk, then Monkey.
 
 ## 4. Play
 
