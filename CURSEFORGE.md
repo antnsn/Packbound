@@ -84,6 +84,10 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.6.0
+
+- **Aspect of the Beast as your aspect** (**Aspects** page, **Aspect to cast**): the choices are now Hawk, Monkey, Beast and Wild, every aspect you fight in. The card, the buff key's swap and its press in combat all cast the one you pick; until you have learned it (Beast at level 30, Wild at 46) you get Hawk, and without Hawk, Monkey. Asked for on CurseForge.
+
 ### 0.5.0
 
 - **A second proc right after the first shows at once.** When your target dodges again while Mongoose Bite still cools down (or you parry again while Counterattack does), the icon used to stay hidden until the cooldown was over, so it came late or not at all. Now it shows grey with the cooldown sweeping over it, and lights up (with the sound, if on) when you can press it. From LibBound 96.

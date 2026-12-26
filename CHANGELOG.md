@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 - **Aspect of the Beast as your aspect** (**Aspects** page, **Aspect to cast**): the choices are now Hawk, Monkey, Beast and Wild, every aspect you fight in. The card, the buff key's swap and its press in combat all cast the one you pick; until you have learned it (Beast at level 30, Wild at 46) you get Hawk, and without Hawk, Monkey. Asked for on CurseForge.
 
