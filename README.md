@@ -13,7 +13,7 @@ Full guide with screenshots: https://antnsn.github.io/Packbound/
   the nearest ammo vendor on your side; click the card (or type `/pack ammo`) for a waypoint to
   it. Packbound knows the ammo vendors all over the world and corrects its list with every one
   you open.
-- **Aspect**: a card when no aspect is up; click to cast yours (Hawk, Monkey or Wild).
+- **Aspect**: a card when no aspect is up; click to cast yours (Hawk, Monkey, Beast or Wild).
 - **Trueshot Aura** when you have the talent.
 - **Travel**: press Escape, and beside the game menu you get Aspect of the Cheetah, Aspect of the
   Pack, the nearest ammo vendor (click for a waypoint) and your Hearthstone.

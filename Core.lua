@@ -12,6 +12,8 @@ ns.DATA = {
 	aspects = {
 		Hawk = 13165, Monkey = 13163, Wild = 20043, Beast = 13161, Cheetah = 5118, Pack = 13159,
 	},
+	-- further ranks (same name): learned when any is known. Beast's are Forever's (level 30 there)
+	aspectRanks = { Beast = { 1299445, 1299446, 1299447 }, Wild = { 20190 } },
 	-- Trueshot Aura is trained on Forever (a talent in Classic), lowest rank first; 1299346/1299348 are
 	-- Forever's ranks 1-2 (wowhead Forever talent and spellbook changes)
 	trueshot = { 1299346, 1299348, 19506, 20905, 20906 },
