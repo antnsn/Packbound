@@ -47,7 +47,7 @@ In `/pack`, page **Pet & ammo**, turn **The buff key looks after my pet** off. T
 The buff key is shared by all Bound addons. In other classes it also casts a group buff on the next party member who needs it. Packbound has no group buff, so for a hunter the key only does what the cards ask for.
 
 **Does it work in combat?**
-Only for your aspect. The game doesn't let addons change what a key casts in combat, so Packbound sets it up beforehand: in a fight the key casts your aspect and nothing else. The cards hide in combat.
+Only for your aspect. The game doesn't let addons change what a key casts in combat, so Packbound sets it up beforehand: in a fight the key casts your aspect and nothing else. With the aspect swap turned off it casts Trueshot Aura instead. The cards hide in combat.
 
 **Setting the key in combat** isn't possible either: Packbound says "leave combat first."
 
