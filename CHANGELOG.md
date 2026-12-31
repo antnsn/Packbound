@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Buff key in combat without the aspect swap: Trueshot Aura.** With **the buff key swaps aspects** off, the key did nothing in a fight. Now it casts Trueshot Aura, and the card goes away when the cast lands. With the swap on it casts your fighting aspect, as before. From LibBound 97.
+
 ## 0.6.0
 
 - **Aspect of the Beast as your aspect** (**Aspects** page, **Aspect to cast**): the choices are now Hawk, Monkey, Beast and Wild, every aspect you fight in. The card, the buff key's swap and its press in combat all cast the one you pick; until you have learned it (Beast at level 30, Wild at 46) you get Hawk, and without Hawk, Monkey. Asked for on CurseForge.

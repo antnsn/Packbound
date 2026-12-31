@@ -223,6 +223,8 @@ ns.MakeBuffTimer({
 	names = function() return { ns.SpellName(D.trueshot[#D.trueshot]) or "Trueshot Aura" } end, -- every rank has the same name
 	active = function() return Trueshot() ~= nil end,
 	cast = function() local id = Trueshot() return id and ns.SpellName(id) or nil end,
+	-- your own aura: a cast of it means it is up, in a fight too (buffs are hidden there)
+	castIDs = D.trueshot, duration = 1800,
 	explain = ns.Help.trueshot,
 	goneText = "Missing: click to cast",
 })
