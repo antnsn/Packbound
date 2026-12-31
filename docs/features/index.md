@@ -22,3 +22,4 @@ Packbound does a few small hunter jobs for you. Each page below covers one of th
 - [Skins](skins.html): Wild, classic Blizzard or flat, to match the rest of your UI.
 - [DoT timers](dots.html): your stings and Hunter's Mark on the target with the time left, as bars.
 - [Stats](stats.html): the stats your spec gears for, in a panel beside the character sheet.
+- [Reminders](reminders.html): per buff, show its reminder always, only in a group, or not in a raid; and how early it warns.
