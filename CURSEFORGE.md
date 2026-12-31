@@ -44,6 +44,7 @@ Packbound looks after the things a hunter forgets: a pet that isn't out, died or
 - **DoT timers** (DoTs page): your stings and Hunter's Mark on the target as bars, drawn by the game so they keep running in dungeons, and every mob you DoT in a frame of its own with a timer per DoT, your target framed.
 - **Dismiss a card**: right-click it, and it stays away until the problem is fixed.
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
+- **Show when** (Reminders page): per buff reminder, always, only in a group, or not in a raid. How early it warns has a slider too.
 - **Mongoose Bite and Counterattack**: their painted icons show while you can press them, in combat too; one that procs again while it still cools down shows grey with the cooldown sweeping over it (Procs page, sound optional).
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for; with nothing to do it swaps between Cheetah and your aspect, and in combat it casts your aspect. It can leave the pet card alone (page Pet & ammo), for when you travel without your pet.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.

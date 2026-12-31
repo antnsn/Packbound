@@ -3,6 +3,8 @@
 ## Unreleased
 
 - **Buff key in combat without the aspect swap: Trueshot Aura.** With **the buff key swaps aspects** off, the key did nothing in a fight. Now it casts Trueshot Aura, and the card goes away when the cast lands. With the swap on it casts your fighting aspect, as before. From LibBound 97.
+- **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Aspect, Trueshot Aura, Well-Rested, Well Fed and Camp Benefits. From LibBound 98.
+- **Warn with time left** (**Reminders** page): a slider for Trueshot Aura, 0.5 (30 seconds) to 5 minutes. It was fixed at 1 min, which is still the default. From LibBound 98.
 
 ## 0.6.0
 

@@ -99,7 +99,7 @@ Section **Trueshot Aura**:
 On Forever the game hides some of your buffs from addons in combat, so Packbound can't tell if an aspect is up. The card waits until the fight is over. Clicks can't cast in combat anyway.
 
 **Can I set when the Trueshot Aura warning comes?**
-No. It is always 1 minute before it runs out.
+Yes: the page **Reminders** has a slider, from 30 seconds to 5 minutes; the default is 1 minute. See [Reminders](reminders.html).
 
 **I switched to Cheetah and the card went away.**
 That is on purpose: Cheetah and Pack are for travel, so Packbound doesn't ask you to switch back. Your buff key switches back in one press, also in combat.

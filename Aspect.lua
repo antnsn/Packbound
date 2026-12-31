@@ -67,13 +67,14 @@ end
 local M = {}
 ns.modules[#ns.modules + 1] = M
 local card, overlay
+ns.AddReminder("aspect", "Aspect") -- aspectWhen: when the card may show (LibBound 98)
 
 function M:Update()
 	if not card then return end
 	if ns.unlocked then card:SetStatus("Click to cast"); card:Show(); card:Glow(false); if not InCombatLockdown() then overlay:Sync(nil) end return end
 	local spell = ns.AspectSpell()
 	local show = false
-	if ns.db.aspect and spell and not ns.InCombat() and not IsMounted() then
+	if ns.db.aspect and ns.ShowWhen("aspect") and spell and not ns.InCombat() and not IsMounted() then
 		local buffs, hidden = ns.ReadPlayerBuffs()
 		if not hidden then
 			show = true
@@ -220,6 +221,7 @@ local function Trueshot() return ns.BestRank(D.trueshot) end -- the best rank kn
 ns.MakeBuffTimer({
 	key = "trueshot", point = "taPoint", frameName = "PackboundTrueshotFrame",
 	label = "Trueshot Aura", icon = 132329,
+	warnTime = { min = 0.5, max = 5, step = 0.5 },
 	names = function() return { ns.SpellName(D.trueshot[#D.trueshot]) or "Trueshot Aura" } end, -- every rank has the same name
 	active = function() return Trueshot() ~= nil end,
 	cast = function() local id = Trueshot() return id and ns.SpellName(id) or nil end,
