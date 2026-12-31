@@ -85,6 +85,12 @@ Packbound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.7.0
+
+- **Buff key in combat without the aspect swap: Trueshot Aura.** With **the buff key swaps aspects** off, the key did nothing in a fight. Now it casts Trueshot Aura, and the card goes away when the cast lands. With the swap on it casts your fighting aspect, as before. From LibBound 97.
+- **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Aspect, Trueshot Aura, Well-Rested, Well Fed and Camp Benefits. From LibBound 98.
+- **Warn with time left** (**Reminders** page): a slider for Trueshot Aura, 0.5 (30 seconds) to 5 minutes. It was fixed at 1 min, which is still the default. From LibBound 98.
+
 ### 0.6.0
 
 - **Aspect of the Beast as your aspect** (**Aspects** page, **Aspect to cast**): the choices are now Hawk, Monkey, Beast and Wild, every aspect you fight in. The card, the buff key's swap and its press in combat all cast the one you pick; until you have learned it (Beast at level 30, Wild at 46) you get Hawk, and without Hawk, Monkey. Asked for on CurseForge.
