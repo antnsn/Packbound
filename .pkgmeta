@@ -2,6 +2,9 @@
 # A tag publishes: "v0.2.0" = release, "v0.2.0-beta.1" = beta, "v0.2.0-alpha.1" = alpha.
 package-as: Packbound
 
+# no second "-nolib" zip: LibBound is not published on its own, and CurseForge rejects the copy
+enable-nolib-creation: no
+
 # LibBound-1.0, the shared core of the Bound addons, is fetched into Libs/LibBound
 externals:
   Libs/LibBound:
